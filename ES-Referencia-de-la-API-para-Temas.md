@@ -1,0 +1,106 @@
+﻿# Referencia de la API para temas
+
+Los enlaces usan este formato:
+
+```xml
+{PluginSettings Plugin=AudioSwitcher, Path=NombreDePropiedad}
+```
+
+## Controles personalizados registrados
+
+Úsalos como `<ContentControl x:Name="AudioSwitcher_<Nombre>" />`.
+
+| Nombre | Descripción |
+| --- | --- |
+| `AudioSwitcherButton` | Botón compacto de alternancia rápida. |
+| `AudioDeviceSelector` | Selector desplegable de salida. |
+| `CurrentDevice` | Vista de solo lectura de la salida actual. |
+| `OpenSelectorButton` | Botón de icono para abrir o cerrar el selector. |
+| `DeviceList` | Lista de salidas preparada para mando. |
+| `VolumeSlider` | Slider de volumen de salida. |
+| `InputDeviceList` | Lista de entradas preparada para mando. |
+| `InputVolumeSlider` | Slider de volumen de entrada. |
+| `GameVolumeSlider` | Slider de volumen del juego actual. |
+| `OutputWidget` | Widget compacto de salida. |
+| `InputWidget` | Widget compacto de entrada. |
+| `GameVolumeWidget` | Widget compacto de la sesión del juego. |
+| `MediaSessionList` | Lista seleccionable de sesiones multimedia. |
+| `MediaVolumeSlider` | Slider de la sesión multimedia seleccionada. |
+| `MediaWidget` | Widget compacto de la sesión multimedia. |
+| `MediaMixer` | Aplicaciones multimedia detectadas con sliders individuales. |
+
+## Propiedades de salida
+
+`CurrentDeviceId`, `CurrentDeviceName`, `CurrentDeviceLabel`, `CurrentDeviceIconGeometry`, `CurrentVolume`, `CurrentVolumePercent`, `CurrentVolumeLabel`, `IsMuted`, `IsOutputMuted`, `CurrentOutputVolumeIconGeometry`, `Devices`, `AllDevices` y `HasDevices`.
+
+## Propiedades de entrada
+
+`CurrentInputDeviceId`, `CurrentInputDeviceName`, `CurrentInputDeviceLabel`, `CurrentInputDeviceIconGeometry`, `CurrentInputVolume`, `CurrentInputVolumePercent`, `CurrentInputVolumeLabel`, `IsInputMuted`, `CurrentInputVolumeIconGeometry`, `InputDevices`, `AllInputDevices` y `HasInputDevices`.
+
+## Propiedades del juego actual
+
+`CurrentGameName`, `CurrentGameProcessName`, `CurrentGameProcessPath`, `CurrentGameSessionName`, `CurrentGameSessionIconPath`, `GameSessionStatusLabel`, `CurrentGameVolume`, `CurrentGameVolumePercent`, `CurrentGameVolumeLabel`, `IsGameMuted`, `CurrentGameVolumeIconGeometry` y `HasActiveGameAudioSession`.
+
+Usa los datos del propio Playnite para la portada y los metadatos. Audio Switcher expone la sesión y el proceso de Windows asociados, no un modelo de juego alternativo.
+
+## Propiedades multimedia
+
+`MediaSessions`, `CurrentMediaSessionId`, `CurrentMediaSessionName`, `CurrentMediaSessionProcessName`, `CurrentMediaSessionProcessPath`, `CurrentMediaSessionIconPath`, `CurrentMediaSessionVolume`, `CurrentMediaSessionVolumePercent`, `CurrentMediaSessionVolumeLabel`, `IsCurrentMediaSessionMuted`, `CurrentMediaSessionVolumeIconGeometry`, `HasMediaSessions` y `HasSelectedMediaSession`.
+
+## Selector, estado y configuración
+
+`IsSelectorOpen`, `HighlightedDeviceIndex`, `LastChangeType`, `LastChangeMessage`, `LastChangeAt`, `LastChangeIconGeometry` y `VolumeStepPercent`.
+
+## Propiedades editables
+
+Las siguientes propiedades admiten `Mode=TwoWay`:
+
+- `CurrentVolume`, de 0.0 a 1.0.
+- `CurrentVolumePercent`, de 0 a 100.
+- `CurrentInputVolume`, de 0.0 a 1.0.
+- `CurrentInputVolumePercent`, de 0 a 100.
+- `CurrentGameVolume`, de 0.0 a 1.0.
+- `CurrentGameVolumePercent`, de 0 a 100.
+- `CurrentMediaSessionVolume`, de 0.0 a 1.0.
+- `CurrentMediaSessionVolumePercent`, de 0 a 100.
+- `VolumeStepPercent`, de 1 a 50.
+
+## Campos de los dispositivos
+
+Los elementos de `Devices`, `AllDevices`, `InputDevices` y `AllInputDevices` exponen:
+
+`Id`, `Name`, `WindowsName`, `DisplayName`, `Icon`, `IconGeometry`, `IsVisible`, `IsCurrent`, `IsHighlighted` y `CurrentMarker`.
+
+`Devices` e `InputDevices` solo contienen dispositivos activos visibles. `AllDevices` y `AllInputDevices` también incluyen los activos que el usuario ha ocultado.
+
+## Campos de las sesiones multimedia
+
+Los elementos de `MediaSessions` exponen:
+
+`Id`, `Name`, `ProcessName`, `ProcessPath`, `IconPath`, `AppIconPath`, `ShowIcon`, `DisplayName`, `VolumePercent`, `Volume`, `VolumeLabel`, `IsMuted`, `IconGeometry`, `IsCurrent` y `CurrentMarker`.
+
+Un elemento visible puede representar un grupo de sesiones de la misma aplicación. Los comandos que reciben su `Id` actúan sobre todas las sesiones incluidas.
+
+## Comandos
+
+Salida y selector:
+
+`ToggleSelectorCommand`, `OpenSelectorCommand`, `CloseSelectorCommand`, `NextDeviceCommand`, `RefreshDevicesCommand`, `SetDeviceCommand`, `VolumeUpCommand`, `VolumeDownCommand`, `SetVolumeCommand`, `ToggleMuteCommand` y `RefreshVolumeCommand`.
+
+Entrada:
+
+`RefreshInputDevicesCommand`, `SetInputDeviceCommand`, `InputVolumeUpCommand`, `InputVolumeDownCommand`, `SetInputVolumeCommand`, `ToggleInputMuteCommand` y `RefreshInputVolumeCommand`.
+
+Juego actual:
+
+`GameVolumeUpCommand`, `GameVolumeDownCommand`, `SetGameVolumeCommand`, `ToggleGameMuteCommand` y `RefreshGameVolumeCommand`.
+
+Multimedia:
+
+`RefreshMediaSessionsCommand`, `SetMediaSessionCommand`, `MediaSessionVolumeUpCommand`, `MediaSessionVolumeDownCommand`, `SetMediaSessionVolumeCommand` y `ToggleMediaSessionMuteCommand`.
+
+`SetDeviceCommand` y `SetInputDeviceCommand` esperan un `Id` de dispositivo. `SetMediaSessionCommand` espera el `Id` de un elemento multimedia. Los comandos de volumen aceptan un escalar de 0.0 a 1.0 o un valor de 0 a 100.
+
+
+
+

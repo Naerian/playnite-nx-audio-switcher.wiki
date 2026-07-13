@@ -1,0 +1,69 @@
+﻿# Solucion de problemas y preguntas frecuentes
+
+## No aparece un dispositivo
+
+Comprueba que está activo y habilitado en Windows. Vuelve a abrir el menú o la configuración de Audio Switcher para refrescar el listado. Revisa también si está oculto en la pestaña **Salida** o **Entrada**.
+
+Audio Switcher muestra endpoints activos. Un dispositivo desconectado o desactivado desde Windows no aparece en los menús normales.
+
+## Windows no tiene micrófono predeterminado
+
+Audio Switcher admite este estado. Las opciones de entrada pueden omitirse hasta que exista un dispositivo de grabación activo; la salida y el resto del menú del juego deben seguir funcionando. Actualiza a la última versión si al abrir el menú aparece un error relacionado con `GetDefaultRecordingDevice` o `0x80070490`.
+
+## No se aplica el volumen de un perfil
+
+Espera unos segundos tras el inicio porque Windows puede crear tarde la sesión del mezclador. Si sigue fallando:
+
+1. Abre las herramientas de mantenimiento de Audio Switcher en la vista de escritorio.
+2. Exporta el diagnóstico mientras el juego está abierto y produciendo sonido.
+3. Comprueba si aparece el juego, el launcher o un proceso hijo esperado.
+4. Incluye el informe y los logs de Playnite en una issue de GitHub.
+
+## El slider del juego actual no está disponible
+
+Todavia no existe una sesión de Windows compatible. El juego debe estar abierto y normalmente debe haber producido sonido. Un launcher también puede retrasar o sustituir el proceso final.
+
+## No aparece Spotify, el navegador o UniPlaySong
+
+La aplicación debe exponer una sesión de reproducción activa normal de Windows. Inicia la reproducción, refresca las sesiones multimedia y exporta el diagnóstico si sigue sin aparecer.
+
+Audio Switcher filtra intencionadamente Playnite y varias sesiones habituales de launchers o del sistema. UniPlaySong puede controlarse cuando su reproducción se expone mediante una sesión Core Audio normal, tanto si pertenece a su propio proceso como a un proceso de Playnite que pueda distinguirse con seguridad.
+
+## Veo Chrome pero no la web o la canción
+
+Es el comportamiento esperado. Core Audio identifica la aplicación o sesión del navegador, no un titulo de pestaña fiable ni los datos de Now Playing. Varias sesiones del navegador pueden agruparse en una sola fila.
+
+## Un Slider personalizado muestra el volumen pero no lo cambia
+
+Usa una propiedad editable con `Mode=TwoWay`:
+
+```xml
+<Slider Value="{PluginSettings Plugin=AudioSwitcher, Path=CurrentVolumePercent, Mode=TwoWay}" />
+```
+
+Para una navegación fiable con mando, utiliza los controles de volumen incluidos.
+
+## No se puede navegar por un panel Fullscreen personalizado
+
+Convierte el panel en un ámbito de foco y configura la navegación direccional como contenida. Usa `AudioSwitcher_DeviceList` u otros controles incluidos siempre que sea posible. Consulta [Integración con temas](ES-Integracion-con-Temas).
+
+## El acceso directo del mando no responde
+
+Comprueba que está activado, que Playnite recibe la entrada del mando y que existen al menos dos salidas visibles compatibles. La combinación predeterminada es `Back + RB`.
+
+## El audio espacial no cambia
+
+Comprueba que la ruta del ejecutable sigue existiendo. Prueba el comando exacto directamente con SoundVolumeView o svcl. El texto admitido puede diferir de la etiqueta de Windows; por ejemplo, SoundVolumeView suele esperar `Windows Sonic`.
+
+## ¿Dónde se guardan los ajustes?
+
+Playnite almacena los datos del plugin en su directorio de datos de extensiones usando el ID de Audio Switcher. Es preferible utilizar la copia integrada en lugar de copiar archivos individuales manualmente.
+
+## Audio Switcher modifica o desactiva dispositivos de Windows?
+
+No. Cambia la selección de endpoint predeterminado y el volumen de endpoints o sesiones. Ocultar un dispositivo solo lo elimina de los listados de Audio Switcher.
+
+
+
+
+

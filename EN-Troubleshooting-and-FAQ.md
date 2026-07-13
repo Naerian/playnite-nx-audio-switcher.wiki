@@ -1,0 +1,65 @@
+# Troubleshooting & FAQ
+
+## A device does not appear
+
+Confirm that it is enabled and active in Windows. Then reopen the Audio Switcher menu or settings to refresh the list. Check whether the device is hidden in the **Output** or **Input** settings tab.
+
+Audio Switcher lists active endpoints. A disconnected or Windows-disabled endpoint is not shown in normal menus.
+
+## Windows has no default microphone
+
+Audio Switcher supports this state. Input options can be omitted until an active recording endpoint exists; output switching and the rest of the game menu should continue working. Update to the latest release if opening a game menu throws an error related to `GetDefaultRecordingDevice` or `0x80070490`.
+
+## A game volume profile is not applied
+
+Wait a few seconds after launch because Windows may create the mixer session late. If it still fails:
+
+1. Open Desktop Audio Switcher maintenance tools.
+2. Export audio session diagnostics while the game is running and producing sound.
+3. Check whether the report contains the expected game, launcher, or child process.
+4. Include the report and Playnite logs in a GitHub issue.
+
+## The current game slider is unavailable
+
+No matching Windows audio session exists yet. The game must be running and usually must have produced sound. A launcher can also delay or replace the final process.
+
+## Spotify, a browser, or UniPlaySong does not appear
+
+The application must expose a normal active Windows playback session. Start playback, refresh media sessions, and export diagnostics if it remains absent.
+
+Audio Switcher intentionally filters Playnite and several common launcher or system sessions. UniPlaySong can be controlled when its playback is exposed through a normal Core Audio session, whether the owner is its own process or a Playnite process that can be distinguished safely.
+
+## I see Chrome but not the website or song
+
+This is expected. Windows Core Audio identifies the browser application/session, not a reliable tab title or Now Playing record. Multiple browser sessions can be grouped under one row.
+
+## A custom Slider displays volume but does not change it
+
+Use a writable property with `Mode=TwoWay`:
+
+```xml
+<Slider Value="{PluginSettings Plugin=AudioSwitcher, Path=CurrentVolumePercent, Mode=TwoWay}" />
+```
+
+For the best controller behavior, use the bundled volume controls.
+
+## A custom Fullscreen panel cannot be navigated
+
+Make the panel a focus scope and contain directional navigation. Use `AudioSwitcher_DeviceList` or the other bundled controls when possible. See [Theme Integration](EN-Theme-Integration).
+
+## The controller shortcut does nothing
+
+Verify that it is enabled, Playnite is receiving controller input, and at least two eligible visible output devices exist. The default combination is `Back + RB`.
+
+## Spatial Sound does not change
+
+Confirm that the executable path still exists. Test the exact command directly with SoundVolumeView or svcl. The accepted mode text can differ from Windows' display label; for example, SoundVolumeView commonly expects `Windows Sonic`.
+
+## Where are settings stored?
+
+Playnite stores plugin data under its extension data directory using the Audio Switcher add-on ID. Use the built-in backup action instead of manually copying individual files.
+
+## Does Audio Switcher modify or disable Windows devices?
+
+No. It changes default endpoint selection and endpoint/session volume. Hiding a device only removes it from Audio Switcher lists.
+

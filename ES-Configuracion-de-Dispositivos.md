@@ -1,0 +1,34 @@
+﻿# Configuración de dispositivos
+
+Abre `Complementos > Configuración de extensiones > Genérico > Audio Switcher`.
+
+## Dispositivos de salida
+
+La pestaña **Salida** muestra los dispositivos de reproducción de Windows. Para cada dispositivo puedes configurar:
+
+- Un nombre personalizado que Audio Switcher usará en lugar del nombre de Windows.
+- Un icono opcional incluido con la extensión.
+- Si el dispositivo sera visible en los listados normales de Audio Switcher.
+- Un volumen opcional que se aplicará al convertirlo en la salida predeterminada.
+
+El nombre original de Windows sigue visible en la configuración para que puedas identificar el hardware.
+
+## Dispositivos de entrada
+
+La pestaña **Entrada** utiliza el mismo modelo para micrófonos, micrófonos de auriculares, webcams, capturadoras y dispositivos de grabación virtuales. Admite nombre personalizado, icono, visibilidad y nivel de entrada predeterminado.
+
+## Dispositivos ocultos
+
+Los dispositivos ocultos desaparecen de los menús nativos de la extensión, del acceso rápido del mando y de las colecciones normales para temas. No se desactivan en Windows.
+
+Los desarrolladores de temas pueden seguir accediendo a los dispositivos activos ocultos mediante `AllDevices` y `AllInputDevices` si crean una pantalla de gestión avanzada.
+
+## Cambios realizados desde Windows
+
+Audio Switcher actualiza sus listas al abrir o refrescar sus menús y controles. Los dispositivos pueden desaparecer al desconectarlos o desactivarlos. La extensión trata la ausencia de un dispositivo predeterminado como un estado disponible, no como un error fatal.
+
+Si un controlador ha recreado o renombrado un dispositivo y ya no coincide con su personalizacion guardada, configura la nueva entrada y elimina la antigua de los ajustes si es necesario.
+
+
+
+
