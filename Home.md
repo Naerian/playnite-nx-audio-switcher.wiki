@@ -1,4 +1,4 @@
-﻿# Audio Switcher for Playnite
+# Audio Switcher for Playnite
 
 Audio Switcher brings Windows audio device switching, volume control, per-game profiles, and controller-friendly audio tools into Playnite Desktop and Fullscreen mode.
 
@@ -24,7 +24,3 @@ It can manage playback devices, microphones and recording devices, the current g
 - [Latest release](https://github.com/Naerian/playnite-nx-audio-switcher/releases/latest)
 - [Report an issue](https://github.com/Naerian/playnite-nx-audio-switcher/issues)
 - [Support development](https://ko-fi.com/naerian)
-
-
-
-
