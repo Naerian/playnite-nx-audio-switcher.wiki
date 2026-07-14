@@ -92,6 +92,29 @@ La lista completa está en [Referencia de la API para temas](ES-Referencia-de-la
 
 El mismo patron funciona con `CurrentInputVolumePercent`, `CurrentGameVolumePercent` y `CurrentMediaSessionVolumePercent`.
 
+## Mezclador multimedia completamente personalizado
+
+Cada elemento de `MediaSessions` controla su propia sesión de audio de Windows o aplicación agrupada. No es necesario seleccionar primero la sesión.
+
+```xml
+<ItemsControl ItemsSource="{PluginSettings Plugin=AudioSwitcher, Path=MediaSessions}">
+    <ItemsControl.ItemTemplate>
+        <DataTemplate>
+            <StackPanel>
+                <TextBlock Text="{Binding Name}" />
+                <Slider Minimum="0"
+                        Maximum="100"
+                        Value="{Binding VolumePercent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Content="{Binding VolumeLabel}"
+                        Command="{Binding ToggleMuteCommand}" />
+            </StackPanel>
+        </DataTemplate>
+    </ItemsControl.ItemTemplate>
+</ItemsControl>
+```
+
+Los elementos también exponen `Volume`, `SetVolumeCommand`, `VolumeUpCommand` y `VolumeDownCommand`. Audio Switcher agrupa las escrituras rápidas del slider y actualiza la colección en el sitio para conservar el foco.
+
 ## Reglas de foco para mando
 
 Un overlay personalizado debe ser un ámbito de foco y contener la navegación direccional y por tabulación. Siempre que sea posible, utiliza las listas y sliders incluidos porque ya gestionan el comportamiento esperado en Fullscreen.

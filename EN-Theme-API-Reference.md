@@ -77,9 +77,11 @@ Items in `Devices`, `AllDevices`, `InputDevices`, and `AllInputDevices` expose:
 
 Items in `MediaSessions` expose:
 
-`Id`, `Name`, `ProcessName`, `ProcessPath`, `IconPath`, `AppIconPath`, `ShowIcon`, `DisplayName`, `VolumePercent`, `Volume`, `VolumeLabel`, `IsMuted`, `IconGeometry`, `IsCurrent`, and `CurrentMarker`.
+`Id`, `Name`, `ProcessName`, `ProcessPath`, `IconPath`, `AppIconPath`, `ShowIcon`, `DisplayName`, `VolumePercent`, `Volume`, `VolumeLabel`, `IsMuted`, `IconGeometry`, `IsCurrent`, `CurrentMarker`, `SetVolumeCommand`, `VolumeUpCommand`, `VolumeDownCommand`, and `ToggleMuteCommand`.
 
 A visible item can represent a group of sessions from the same application. Commands using its `Id` act on every underlying session in that group.
+
+`VolumePercent` and `Volume` are writable. A two-way binding changes the corresponding Windows sessions through Audio Switcher's deferred writer. The per-item commands always target that item and do not require changing `CurrentMediaSessionId`. Existing items are updated in place so a theme can retain controller focus while values change.
 
 ## Commands
 
@@ -101,3 +103,4 @@ Media:
 
 `SetDeviceCommand` and `SetInputDeviceCommand` expect a device `Id`. `SetMediaSessionCommand` expects a media item `Id`. Volume commands accept a 0.0-1.0 scalar or a 0-100 value.
 
+`MediaSessionVolumeUpCommand`, `MediaSessionVolumeDownCommand`, and `ToggleMediaSessionMuteCommand` optionally accept a media item `Id` as `CommandParameter`. Without a parameter, they continue to control the selected media session.

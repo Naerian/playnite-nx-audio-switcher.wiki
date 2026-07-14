@@ -92,6 +92,29 @@ The complete registered control list is in [Theme API Reference](EN-Theme-API-Re
 
 The same pattern works with `CurrentInputVolumePercent`, `CurrentGameVolumePercent`, and `CurrentMediaSessionVolumePercent`.
 
+## Fully custom media mixer
+
+Each item in `MediaSessions` controls its own Windows audio session or grouped application. No selected-session step is required.
+
+```xml
+<ItemsControl ItemsSource="{PluginSettings Plugin=AudioSwitcher, Path=MediaSessions}">
+    <ItemsControl.ItemTemplate>
+        <DataTemplate>
+            <StackPanel>
+                <TextBlock Text="{Binding Name}" />
+                <Slider Minimum="0"
+                        Maximum="100"
+                        Value="{Binding VolumePercent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Content="{Binding VolumeLabel}"
+                        Command="{Binding ToggleMuteCommand}" />
+            </StackPanel>
+        </DataTemplate>
+    </ItemsControl.ItemTemplate>
+</ItemsControl>
+```
+
+Items also expose `Volume`, `SetVolumeCommand`, `VolumeUpCommand`, and `VolumeDownCommand`. Audio Switcher coalesces rapid slider writes and updates the collection in place to preserve focus.
+
 ## Controller focus rules
 
 A custom overlay should be a focus scope and contain directional and tab navigation. Prefer the bundled lists and sliders when possible because they already handle the expected Fullscreen focus behavior.
@@ -101,4 +124,3 @@ For a fully custom selector, style `IsHighlighted`, use `IsSelectorOpen` to cont
 ## Complete example
 
 See [`Examples/FullscreenThemeIntegration.xaml`](https://github.com/Naerian/playnite-nx-audio-switcher/blob/main/Examples/FullscreenThemeIntegration.xaml) for a commented integration containing output, input, game, media, and last-change UI.
-

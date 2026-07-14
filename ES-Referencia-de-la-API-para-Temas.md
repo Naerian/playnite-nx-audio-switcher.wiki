@@ -77,9 +77,11 @@ Los elementos de `Devices`, `AllDevices`, `InputDevices` y `AllInputDevices` exp
 
 Los elementos de `MediaSessions` exponen:
 
-`Id`, `Name`, `ProcessName`, `ProcessPath`, `IconPath`, `AppIconPath`, `ShowIcon`, `DisplayName`, `VolumePercent`, `Volume`, `VolumeLabel`, `IsMuted`, `IconGeometry`, `IsCurrent` y `CurrentMarker`.
+`Id`, `Name`, `ProcessName`, `ProcessPath`, `IconPath`, `AppIconPath`, `ShowIcon`, `DisplayName`, `VolumePercent`, `Volume`, `VolumeLabel`, `IsMuted`, `IconGeometry`, `IsCurrent`, `CurrentMarker`, `SetVolumeCommand`, `VolumeUpCommand`, `VolumeDownCommand` y `ToggleMuteCommand`.
 
 Un elemento visible puede representar un grupo de sesiones de la misma aplicación. Los comandos que reciben su `Id` actúan sobre todas las sesiones incluidas.
+
+`VolumePercent` y `Volume` son editables. Un enlace bidireccional modifica las sesiones correspondientes de Windows mediante la escritura diferida de Audio Switcher. Los comandos de cada elemento siempre actúan sobre ese elemento y no requieren cambiar `CurrentMediaSessionId`. Los elementos existentes se actualizan en el sitio para que el tema conserve el foco del mando mientras cambian los valores.
 
 ## Comandos
 
@@ -100,6 +102,8 @@ Multimedia:
 `RefreshMediaSessionsCommand`, `SetMediaSessionCommand`, `MediaSessionVolumeUpCommand`, `MediaSessionVolumeDownCommand`, `SetMediaSessionVolumeCommand` y `ToggleMediaSessionMuteCommand`.
 
 `SetDeviceCommand` y `SetInputDeviceCommand` esperan un `Id` de dispositivo. `SetMediaSessionCommand` espera el `Id` de un elemento multimedia. Los comandos de volumen aceptan un escalar de 0.0 a 1.0 o un valor de 0 a 100.
+
+`MediaSessionVolumeUpCommand`, `MediaSessionVolumeDownCommand` y `ToggleMediaSessionMuteCommand` aceptan opcionalmente el `Id` de un elemento multimedia como `CommandParameter`. Sin parámetro, siguen controlando la sesión multimedia seleccionada.
 
 
 
