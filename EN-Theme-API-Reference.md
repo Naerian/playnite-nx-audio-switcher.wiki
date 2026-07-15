@@ -83,6 +83,8 @@ A visible item can represent a group of sessions from the same application. Comm
 
 `VolumePercent` and `Volume` are writable. A two-way binding changes the corresponding Windows sessions through Audio Switcher's deferred writer. The per-item commands always target that item and do not require changing `CurrentMediaSessionId`. Existing items are updated in place so a theme can retain controller focus while values change.
 
+`MediaSessions` is monitored automatically while Playnite is running. Applications opened or closed after a custom overlay has loaded are added or removed without recreating the collection. `RefreshMediaSessionsCommand` remains available when a theme needs an immediate manual refresh.
+
 ## Commands
 
 Output and selector:

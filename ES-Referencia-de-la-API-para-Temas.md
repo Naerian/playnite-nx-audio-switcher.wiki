@@ -83,6 +83,8 @@ Un elemento visible puede representar un grupo de sesiones de la misma aplicaci�
 
 `VolumePercent` y `Volume` son editables. Un enlace bidireccional modifica las sesiones correspondientes de Windows mediante la escritura diferida de Audio Switcher. Los comandos de cada elemento siempre actúan sobre ese elemento y no requieren cambiar `CurrentMediaSessionId`. Los elementos existentes se actualizan en el sitio para que el tema conserve el foco del mando mientras cambian los valores.
 
+`MediaSessions` se supervisa automáticamente mientras Playnite está abierto. Las aplicaciones abiertas o cerradas después de cargar un overlay personalizado se añaden o eliminan sin reconstruir la colección. `RefreshMediaSessionsCommand` sigue disponible cuando un tema necesita un refresco manual inmediato.
+
 ## Comandos
 
 Salida y selector:

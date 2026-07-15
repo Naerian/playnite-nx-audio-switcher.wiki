@@ -115,6 +115,8 @@ Each item in `MediaSessions` controls its own Windows audio session or grouped a
 
 Items also expose `Volume`, `SetVolumeCommand`, `VolumeUpCommand`, and `VolumeDownCommand`. Audio Switcher coalesces rapid slider writes and updates the collection in place to preserve focus.
 
+The collection is live: media applications opened or closed after Playnite and the overlay are already running appear or disappear automatically. A custom window does not need its own polling timer.
+
 ## Controller focus rules
 
 A custom overlay should be a focus scope and contain directional and tab navigation. Prefer the bundled lists and sliders when possible because they already handle the expected Fullscreen focus behavior.

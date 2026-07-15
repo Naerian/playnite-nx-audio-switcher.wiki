@@ -115,6 +115,8 @@ Cada elemento de `MediaSessions` controla su propia sesión de audio de Windows 
 
 Los elementos también exponen `Volume`, `SetVolumeCommand`, `VolumeUpCommand` y `VolumeDownCommand`. Audio Switcher agrupa las escrituras rápidas del slider y actualiza la colección en el sitio para conservar el foco.
 
+La colección es dinámica: las aplicaciones multimedia abiertas o cerradas después de iniciar Playnite y el overlay aparecen o desaparecen automáticamente. Una ventana personalizada no necesita implementar su propio temporizador de sondeo.
+
 ## Reglas de foco para mando
 
 Un overlay personalizado debe ser un ámbito de foco y contener la navegación direccional y por tabulación. Siempre que sea posible, utiliza las listas y sliders incluidos porque ya gestionan el comportamiento esperado en Fullscreen.
