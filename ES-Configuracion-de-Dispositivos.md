@@ -13,6 +13,8 @@ La pestaña **Salida** muestra los dispositivos de reproducción de Windows. Par
 
 El nombre original de Windows sigue visible en la configuración para que puedas identificar el hardware.
 
+Cada fila también muestra el estado que comunica Windows: **Disponible**, **Deshabilitado**, **Desconectado**, **No presente** o **No disponible**. Un endpoint inactivo permanece visible si tiene una personalización guardada o está asignado a un perfil de juego. Los endpoints antiguos sin uso que Windows conserva en su historial se ocultan en esta pantalla.
+
 ## Dispositivos de entrada
 
 La pestaña **Entrada** utiliza el mismo modelo para micrófonos, micrófonos de auriculares, webcams, capturadoras y dispositivos de grabación virtuales. Admite nombre personalizado, icono, visibilidad y nivel de entrada predeterminado.
@@ -22,6 +24,8 @@ La pestaña **Entrada** utiliza el mismo modelo para micrófonos, micrófonos de
 Los dispositivos ocultos desaparecen de los menús nativos de la extensión, del acceso rápido del mando y de las colecciones normales para temas. No se desactivan en Windows.
 
 Los desarrolladores de temas pueden seguir accediendo a los dispositivos activos ocultos mediante `AllDevices` y `AllInputDevices` si crean una pantalla de gestión avanzada.
+
+`KnownDevices` y `KnownInputDevices` incluyen además los endpoints inactivos. Cada elemento expone `State`, `StateName`, el texto localizado `Status` e `IsAvailable`. Un tema solo debería enviar un elemento a un comando de selección cuando `IsAvailable` sea `true`.
 
 ## Cambios realizados desde Windows
 

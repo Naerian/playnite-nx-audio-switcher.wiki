@@ -13,6 +13,10 @@ Open a game's context menu in Desktop or Fullscreen mode and select **Audio Swit
 
 The current or assigned option is marked in each submenu. Use **Reset game profile** to remove every Audio Switcher setting saved for that game.
 
+## Central profile manager
+
+Open `Add-ons > Extension settings > Generic > Audio Switcher > Game profiles` to review every saved profile in one place. Each row can change the output, input, Spatial Sound mode, and game volume, or remove the complete profile. Changes are committed only when the settings dialog is saved. Profiles whose game has been removed from the Playnite library remain visible as unknown games so they can be cleaned up safely.
+
 ## Launch behavior
 
 When Playnite starts the game, Audio Switcher applies the saved output and input devices first. It then looks for the game's Windows mixer session and applies the configured game volume.
@@ -29,7 +33,8 @@ Windows may remember an application's mixer volume after the process closes. A s
 
 An unassigned output or input is left unchanged. The game therefore uses the Windows default device active at launch, including a preferred Fullscreen output if one was applied.
 
+If an assigned device is disabled, disconnected, or no longer present, Audio Switcher leaves the current Windows default unchanged and logs the fallback instead of failing the complete profile.
+
 ## Games that ignore a device change
 
 Some games open their audio device only during startup. Configure the profile before launching the game. If a running game does not move after a manual switch, restart it.
-

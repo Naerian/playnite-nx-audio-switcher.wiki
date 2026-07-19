@@ -13,6 +13,10 @@ Abre el menú contextual de un juego en la vista de escritorio o Fullscreen y se
 
 La opción actual o asignada aparece marcada en cada submenu. Usa **Restablecer perfil del juego** para eliminar todos los ajustes de Audio Switcher guardados para ese juego.
 
+## Gestor central de perfiles
+
+Abre `Complementos > Configuración de extensiones > Genérico > Audio Switcher > Perfiles por juego` para revisar todos los perfiles guardados. Cada fila permite cambiar la salida, la entrada, el modo de audio espacial y el volumen del juego, o eliminar el perfil completo. Los cambios solo se aplican al guardar la configuración. Si un juego ya no existe en la biblioteca de Playnite, su perfil sigue apareciendo como juego desconocido para que pueda eliminarse de forma segura.
+
 ## Comportamiento al iniciar
 
 Cuando Playnite inicia el juego, Audio Switcher aplica primero los dispositivos de salida y entrada guardados. Después busca la sesión del juego en el mezclador de Windows y aplica el volumen configurado.
@@ -28,6 +32,8 @@ Windows puede recordar el volumen de una aplicación después de cerrar su proce
 ## Si no se asigna un dispositivo
 
 Una salida o entrada sin asignar no se modifica. El juego utiliza el dispositivo predeterminado de Windows activo al iniciarse, incluida una salida preferida de Fullscreen si se ha aplicado.
+
+Si un dispositivo asignado está deshabilitado, desconectado o ya no existe, Audio Switcher conserva el dispositivo predeterminado actual de Windows y registra el fallback sin interrumpir el resto del perfil.
 
 ## Juegos que ignoran el cambio
 

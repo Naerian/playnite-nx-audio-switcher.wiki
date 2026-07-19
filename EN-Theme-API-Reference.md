@@ -1,5 +1,9 @@
 # Theme API Reference
 
+## API version and capabilities
+
+`ApiVersion` identifies the formal theme contract. Audio Switcher 1.9.0 exposes API version `1.1.0`. Themes can check `SupportsOutputDevices`, `SupportsInputDevices`, `SupportsMasterVolume`, `SupportsInputVolume`, `SupportsGameVolume`, `SupportsMediaSessions`, `SupportsSpatialSound`, `SupportsDeviceStates`, `SupportsKnownDevices`, and `SupportsAvailabilityStates` before showing an optional integration.
+
 Bindings use this form:
 
 ```xml
@@ -31,15 +35,15 @@ Use them as `<ContentControl x:Name="AudioSwitcher_<Name>" />`.
 
 ## Output properties
 
-`CurrentDeviceId`, `CurrentDeviceName`, `CurrentDeviceLabel`, `CurrentDeviceIconGeometry`, `CurrentVolume`, `CurrentVolumePercent`, `CurrentVolumeLabel`, `IsMuted`, `IsOutputMuted`, `CurrentOutputVolumeIconGeometry`, `Devices`, `AllDevices`, and `HasDevices`.
+`CurrentDeviceId`, `CurrentDeviceName`, `CurrentDeviceLabel`, `CurrentDeviceIconGeometry`, `CurrentVolume`, `CurrentVolumePercent`, `CurrentVolumeLabel`, `IsMuted`, `IsOutputMuted`, `CurrentOutputVolumeIconGeometry`, `Devices`, `AllDevices`, `KnownDevices`, `HasDevices`, `HasDefaultOutputDevice`, `IsOutputVolumeAvailable`, and `HasUnavailableOutputDevices`.
 
 ## Input properties
 
-`CurrentInputDeviceId`, `CurrentInputDeviceName`, `CurrentInputDeviceLabel`, `CurrentInputDeviceIconGeometry`, `CurrentInputVolume`, `CurrentInputVolumePercent`, `CurrentInputVolumeLabel`, `IsInputMuted`, `CurrentInputVolumeIconGeometry`, `InputDevices`, `AllInputDevices`, and `HasInputDevices`.
+`CurrentInputDeviceId`, `CurrentInputDeviceName`, `CurrentInputDeviceLabel`, `CurrentInputDeviceIconGeometry`, `CurrentInputVolume`, `CurrentInputVolumePercent`, `CurrentInputVolumeLabel`, `IsInputMuted`, `CurrentInputVolumeIconGeometry`, `InputDevices`, `AllInputDevices`, `KnownInputDevices`, `HasInputDevices`, `HasDefaultInputDevice`, `IsInputVolumeAvailable`, and `HasUnavailableInputDevices`.
 
 ## Current game properties
 
-`CurrentGameName`, `CurrentGameProcessName`, `CurrentGameProcessPath`, `CurrentGameSessionName`, `CurrentGameSessionIconPath`, `GameSessionStatusLabel`, `CurrentGameVolume`, `CurrentGameVolumePercent`, `CurrentGameVolumeLabel`, `IsGameMuted`, `CurrentGameVolumeIconGeometry`, and `HasActiveGameAudioSession`.
+`CurrentGameName`, `CurrentGameProcessName`, `CurrentGameProcessPath`, `CurrentGameSessionName`, `CurrentGameSessionIconPath`, `GameSessionStatusLabel`, `CurrentGameVolume`, `CurrentGameVolumePercent`, `CurrentGameVolumeLabel`, `IsGameMuted`, `CurrentGameVolumeIconGeometry`, `HasRunningGame`, and `HasActiveGameAudioSession`.
 
 Use Playnite's own game data for cover art and library metadata. Audio Switcher exposes the matched Windows session and process, not a replacement game model.
 
@@ -49,7 +53,7 @@ Use Playnite's own game data for cover art and library metadata. Audio Switcher 
 
 ## Selector, status, and settings properties
 
-`IsSelectorOpen`, `HighlightedDeviceIndex`, `LastChangeType`, `LastChangeMessage`, `LastChangeAt`, `LastChangeIconGeometry`, and `VolumeStepPercent`.
+`IsSelectorOpen`, `HighlightedDeviceIndex`, `LastChangeType`, `LastChangeMessage`, `LastChangeAt`, `LastChangeIconGeometry`, `VolumeStepPercent`, `HasAudioError`, and `LastAudioError`.
 
 ## Writable properties
 
@@ -67,11 +71,11 @@ The following properties can be used with `Mode=TwoWay`:
 
 ## Device item fields
 
-Items in `Devices`, `AllDevices`, `InputDevices`, and `AllInputDevices` expose:
+Items in `Devices`, `AllDevices`, `KnownDevices`, `InputDevices`, `AllInputDevices`, and `KnownInputDevices` expose:
 
-`Id`, `Name`, `WindowsName`, `DisplayName`, `Icon`, `IconGeometry`, `IsVisible`, `IsCurrent`, `IsHighlighted`, and `CurrentMarker`.
+`Id`, `Name`, `WindowsName`, `DisplayName`, `Icon`, `IconGeometry`, `IsVisible`, `IsCurrent`, `IsHighlighted`, `CurrentMarker`, `State`, `StateName`, `Status`, and `IsAvailable`.
 
-`Devices` and `InputDevices` contain only visible active devices. `AllDevices` and `AllInputDevices` also include active devices hidden by the user.
+`Devices` and `InputDevices` contain only visible active devices. `AllDevices` and `AllInputDevices` also include active devices hidden by the user. `KnownDevices` and `KnownInputDevices` additionally include endpoints that Windows reports as disabled, unplugged, not present, or otherwise unavailable.
 
 ## Media item fields
 

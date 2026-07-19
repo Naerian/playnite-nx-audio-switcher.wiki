@@ -13,6 +13,8 @@ The **Output** tab lists Windows playback devices. For each device you can confi
 
 The original Windows name remains visible in settings so you can identify the hardware.
 
+Each row also shows the endpoint state reported by Windows: **Available**, **Disabled**, **Disconnected**, **Not present**, or **Unavailable**. An inactive endpoint remains visible when it has a saved customization or is referenced by a game profile. Unused stale endpoints retained in the Windows device history are hidden from this settings page.
+
 ## Input devices
 
 The **Input** tab uses the same model for microphones, headset microphones, webcams, capture cards, and virtual recording devices. It supports friendly names, icons, visibility, and a default input level.
@@ -23,9 +25,10 @@ Hidden devices are removed from the native extension menus, controller quick swi
 
 Theme developers can still access active hidden devices through `AllDevices` and `AllInputDevices` when they intentionally build an advanced management screen.
 
+`KnownDevices` and `KnownInputDevices` additionally include inactive endpoints. Their items expose `State`, `StateName`, localized `Status`, and `IsAvailable`. Themes should only pass an item to a selection command when `IsAvailable` is true.
+
 ## Device changes made in Windows
 
 Audio Switcher refreshes its lists when its menus and controls are opened or refreshed. Devices can disappear when disconnected or disabled. The extension treats a missing default endpoint as an unavailable device instead of a fatal error.
 
 If a device was renamed or recreated by its driver and no longer matches a saved customization, configure the new entry and remove the obsolete one from your settings if necessary.
-
