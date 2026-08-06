@@ -12,6 +12,10 @@ Audio Switcher es una extensión de Playnite para controlar el audio de Windows 
 - La sesión del mezclador de Windows del juego que se está ejecutando.
 - Sesiones multimedia en segundo plano como Spotify, navegadores, YouTube o UniPlaySong.
 
+## Resumen de configuración
+
+La primera página de configuración resume los dispositivos actuales de salida y entrada, su volumen y estado de silencio, los perfiles configurados, las asociaciones manuales de procesos de audio, el estado del Sonido espacial y el número de sesiones de reproducción activas. Usa **Actualizar audio** después de conectar un dispositivo o iniciar una aplicación para actualizar el resumen y las listas de dispositivos.
+
 ## Pensado para Fullscreen
 
 El menú nativo de extensiones de Fullscreen ofrece un listado rápido de dispositivos basado en texto. Para interfaces más completas, Audio Switcher expone listas, sliders, widgets y un mezclador multimedia controlables con mando para que los temas los coloquen en sus propios overlays.

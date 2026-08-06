@@ -17,7 +17,10 @@ Espera unos segundos tras el inicio porque Windows puede crear tarde la sesión 
 1. Abre las herramientas de mantenimiento de Audio Switcher en la vista de escritorio.
 2. Exporta el diagnóstico mientras el juego está abierto y produciendo sonido.
 3. Comprueba si aparece el juego, el launcher o un proceso hijo esperado.
-4. Incluye el informe y los logs de Playnite en una issue de GitHub.
+4. Mientras el juego produce sonido, usa `Audio Switcher > Proceso de audio` en su menú contextual y selecciona el ejecutable correcto. Da prioridad a una entrada marcada como **Recomendado**.
+5. Si el problema continúa, incluye el informe y los logs de Playnite en una issue de GitHub.
+
+La asociación manual es opcional y solo actúa sobre el volumen del juego. Si el ejecutable guardado no está disponible en un inicio posterior, Audio Switcher vuelve a la detección automática de sesiones.
 
 ## El slider del juego actual no está disponible
 

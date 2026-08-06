@@ -17,7 +17,10 @@ Wait a few seconds after launch because Windows may create the mixer session lat
 1. Open Desktop Audio Switcher maintenance tools.
 2. Export audio session diagnostics while the game is running and producing sound.
 3. Check whether the report contains the expected game, launcher, or child process.
-4. Include the report and Playnite logs in a GitHub issue.
+4. While the game is producing sound, use `Audio Switcher > Audio process` in its context menu and select the matching executable. Prefer an entry marked **Recommended**.
+5. If it still fails, include the report and Playnite logs in a GitHub issue.
+
+The manual association is optional and only targets the game-volume part of the profile. If the saved executable is unavailable during a later launch, Audio Switcher falls back to automatic session detection.
 
 ## The current game slider is unavailable
 
