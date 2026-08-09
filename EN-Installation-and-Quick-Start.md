@@ -23,9 +23,9 @@ Direct add-on link:
 ## First setup
 
 1. Open `Add-ons > Extension settings > Generic > Audio Switcher`.
-2. In **Output**, rename devices, choose optional icons, hide devices you do not use, and optionally set a volume to apply when a device becomes active.
-3. Repeat the process in **Input** for microphones and recording devices.
-4. In **Fullscreen**, choose whether to apply a preferred output when Fullscreen starts and whether to enable the optional controller shortcut.
+2. In **Output**, optionally choose the preferred startup device, rename devices, choose icons, hide devices you do not use, and set an optional volume to apply when a device becomes active.
+3. Repeat the process in **Input** for microphones and recording devices. Choose **Keep the Windows default** when Audio Switcher should not change that direction at startup.
+4. In **Fullscreen**, configure the optional controller shortcut and battery widget preferences.
 5. Review **Notifications** and disable any categories you do not want.
 
 ## Use it

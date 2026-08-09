@@ -2,7 +2,7 @@
 
 ## Versión y capacidades de la API
 
-`ApiVersion` identifica el contrato formal para temas. Audio Switcher 1.9.0 expone la versión de API `1.1.0`. Un tema puede comprobar `SupportsOutputDevices`, `SupportsInputDevices`, `SupportsMasterVolume`, `SupportsInputVolume`, `SupportsGameVolume`, `SupportsMediaSessions`, `SupportsSpatialSound`, `SupportsDeviceStates`, `SupportsKnownDevices` y `SupportsAvailabilityStates` antes de mostrar una integración opcional.
+`ApiVersion` identifica el contrato formal para temas. Audio Switcher expone la versión de API `1.2.0`. Un tema puede comprobar `SupportsOutputDevices`, `SupportsInputDevices`, `SupportsMasterVolume`, `SupportsInputVolume`, `SupportsGameVolume`, `SupportsMediaSessions`, `SupportsSpatialSound`, `SupportsDeviceStates`, `SupportsKnownDevices`, `SupportsAvailabilityStates` y `SupportsDeviceBattery` antes de mostrar una integración opcional.
 
 Los enlaces usan este formato:
 
@@ -26,6 +26,7 @@ Los enlaces usan este formato:
 | `InputVolumeSlider` | Slider de volumen de entrada. |
 | `GameVolumeSlider` | Slider de volumen del juego actual. |
 | `OutputWidget` | Widget compacto de salida. |
+| `BatteryWidget` | Indicador configurable de batería de la salida actual. |
 | `InputWidget` | Widget compacto de entrada. |
 | `GameVolumeWidget` | Widget compacto de la sesión del juego. |
 | `MediaSessionList` | Lista seleccionable de sesiones multimedia. |
@@ -35,11 +36,11 @@ Los enlaces usan este formato:
 
 ## Propiedades de salida
 
-`CurrentDeviceId`, `CurrentDeviceName`, `CurrentDeviceLabel`, `CurrentDeviceIconGeometry`, `CurrentVolume`, `CurrentVolumePercent`, `CurrentVolumeLabel`, `IsMuted`, `IsOutputMuted`, `CurrentOutputVolumeIconGeometry`, `Devices`, `AllDevices`, `KnownDevices`, `HasDevices`, `HasDefaultOutputDevice`, `IsOutputVolumeAvailable` y `HasUnavailableOutputDevices`.
+`CurrentDeviceId`, `CurrentDeviceName`, `CurrentDeviceLabel`, `CurrentDeviceIconGeometry`, `CurrentDeviceBatteryPercent`, `CurrentDeviceBatteryLabel`, `HasCurrentDeviceBattery`, `IsCurrentDeviceBatteryCharging`, `CurrentVolume`, `CurrentVolumePercent`, `CurrentVolumeLabel`, `CurrentOutputStatusLabel`, `IsMuted`, `IsOutputMuted`, `CurrentOutputVolumeIconGeometry`, `Devices`, `AllDevices`, `KnownDevices`, `HasDevices`, `HasDefaultOutputDevice`, `IsOutputVolumeAvailable` y `HasUnavailableOutputDevices`.
 
 ## Propiedades de entrada
 
-`CurrentInputDeviceId`, `CurrentInputDeviceName`, `CurrentInputDeviceLabel`, `CurrentInputDeviceIconGeometry`, `CurrentInputVolume`, `CurrentInputVolumePercent`, `CurrentInputVolumeLabel`, `IsInputMuted`, `CurrentInputVolumeIconGeometry`, `InputDevices`, `AllInputDevices`, `KnownInputDevices`, `HasInputDevices`, `HasDefaultInputDevice`, `IsInputVolumeAvailable` y `HasUnavailableInputDevices`.
+`CurrentInputDeviceId`, `CurrentInputDeviceName`, `CurrentInputDeviceLabel`, `CurrentInputDeviceIconGeometry`, `CurrentInputDeviceBatteryPercent`, `CurrentInputDeviceBatteryLabel`, `HasCurrentInputDeviceBattery`, `IsCurrentInputDeviceBatteryCharging`, `CurrentInputVolume`, `CurrentInputVolumePercent`, `CurrentInputVolumeLabel`, `CurrentInputStatusLabel`, `IsInputMuted`, `CurrentInputVolumeIconGeometry`, `InputDevices`, `AllInputDevices`, `KnownInputDevices`, `HasInputDevices`, `HasDefaultInputDevice`, `IsInputVolumeAvailable` y `HasUnavailableInputDevices`.
 
 ## Propiedades del juego actual
 
@@ -53,7 +54,36 @@ Usa los datos del propio Playnite para la portada y los metadatos. Audio Switche
 
 ## Selector, estado y configuración
 
-`IsSelectorOpen`, `HighlightedDeviceIndex`, `LastChangeType`, `LastChangeMessage`, `LastChangeAt`, `LastChangeIconGeometry`, `VolumeStepPercent`, `HasAudioError` y `LastAudioError`.
+`IsSelectorOpen`, `HighlightedDeviceIndex`, `LastChangeType`, `LastChangeMessage`, `LastChangeAt`, `LastChangeIconGeometry`, `VolumeStepPercent`, `BatteryIndicatorIconGeometry`, `BatteryIndicatorLabel`, `ShowBatteryIndicatorIcon`, `ShowBatteryIndicatorPercentage`, `ShouldShowBatteryIndicator`, `HasAudioError` y `LastAudioError`.
+
+## Contrato de batería
+
+`SupportsDeviceBattery` indica que están disponibles las propiedades de batería de la API 1.2.0. No significa que el dispositivo actual tenga que informar necesariamente de su batería.
+
+Propiedades de la salida actual:
+
+| Propiedad | Lectura disponible | Lectura no disponible |
+|---|---|---|
+| `CurrentDeviceBatteryPercent` | Entero de `0` a `100` | `-1` |
+| `CurrentDeviceBatteryLabel` | Porcentaje listo para mostrar | Cadena vacía |
+| `HasCurrentDeviceBattery` | `true` | `false` |
+| `IsCurrentDeviceBatteryCharging` | Estado de carga informado | `false` |
+
+Los equivalentes para la entrada actual son `CurrentInputDeviceBatteryPercent`, `CurrentInputDeviceBatteryLabel`, `HasCurrentInputDeviceBattery` e `IsCurrentInputDeviceBatteryCharging`.
+
+Propiedades del indicador configurado para Fullscreen:
+
+| Propiedad | Significado |
+|---|---|
+| `BatteryIndicatorIconGeometry` | Icono fijo configurado, o icono del dispositivo de salida actual si se selecciona **Ninguno**. |
+| `BatteryIndicatorLabel` | Porcentaje de la salida actual, o un guion largo cuando no está disponible. |
+| `ShowBatteryIndicatorIcon` | `false` en el modo **Solo porcentaje**. |
+| `ShowBatteryIndicatorPercentage` | `false` en el modo **Solo icono**. |
+| `ShouldShowBatteryIndicator` | Respeta la opción de Fullscreen «ocultar cuando no esté disponible». |
+
+El control incluido `AudioSwitcher_BatteryWidget` consume estas propiedades que respetan la configuración. El indicador de la barra superior de Desktop se comporta de forma intencionadamente distinta: siempre muestra su icono, solo presenta un porcentaje cuando existe una lectura real, muestra el nombre del dispositivo de salida actual en su tooltip y abre la configuración del plugin al pulsarlo.
+
+Los datos de batería se actualizan aproximadamente una vez por minuto. El proveedor no forma parte del contrato para temas: las propiedades genéricas de dispositivos de Windows, los dispositivos Bluetooth PnP emparejados, HID estándar y los proveedores futuros rellenan los mismos campos públicos. El diagnóstico expone la fuente real cuando sea necesario investigar problemas.
 
 ## Propiedades editables
 
@@ -73,7 +103,9 @@ Las siguientes propiedades admiten `Mode=TwoWay`:
 
 Los elementos de `Devices`, `AllDevices`, `KnownDevices`, `InputDevices`, `AllInputDevices` y `KnownInputDevices` exponen:
 
-`Id`, `Name`, `WindowsName`, `DisplayName`, `Icon`, `IconGeometry`, `IsVisible`, `IsCurrent`, `IsHighlighted`, `CurrentMarker`, `State`, `StateName`, `Status` e `IsAvailable`.
+`Id`, `Name`, `WindowsName`, `DisplayName`, `Icon`, `IconGeometry`, `IsVisible`, `IsCurrent`, `IsHighlighted`, `CurrentMarker`, `State`, `StateName`, `Status`, `IsAvailable`, `BatteryPercent`, `BatteryLabel`, `HasBattery` e `IsBatteryCharging`.
+
+`BatteryPercent` vale `-1` y `BatteryLabel` está vacío cuando Windows no comunica una batería. Usa `HasBattery` para controlar la visibilidad. `BatteryLabel` contiene un porcentaje listo para mostrar y un indicador de carga cuando corresponde. Los valores se actualizan automáticamente aproximadamente una vez por minuto.
 
 `Devices` e `InputDevices` solo contienen dispositivos activos visibles. `AllDevices` y `AllInputDevices` también incluyen los activos que el usuario ha ocultado. `KnownDevices` y `KnownInputDevices` añaden los endpoints que Windows comunica como deshabilitados, desconectados, no presentes o no disponibles.
 

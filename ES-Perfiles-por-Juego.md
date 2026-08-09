@@ -50,7 +50,7 @@ Windows puede recordar el volumen de una aplicación después de cerrar su proce
 
 ## Si no se asigna un dispositivo
 
-Una salida o entrada sin asignar no se modifica. El juego utiliza el dispositivo predeterminado de Windows activo al iniciarse, incluida una salida preferida de Fullscreen si se ha aplicado.
+Una salida o entrada sin asignar no se modifica. El juego utiliza el dispositivo predeterminado de Windows activo al iniciarse, incluida cualquier salida o entrada global preferida que se aplicase al arrancar Playnite.
 
 Si un dispositivo asignado está deshabilitado, desconectado o ya no existe, Audio Switcher conserva el dispositivo predeterminado actual de Windows y registra el fallback sin interrumpir el resto del perfil.
 

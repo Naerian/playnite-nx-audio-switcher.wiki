@@ -6,6 +6,12 @@ Comprueba que está activo y habilitado en Windows. Vuelve a abrir el menú o la
 
 Audio Switcher muestra endpoints activos. Un dispositivo desconectado o desactivado desde Windows no aparece en los menús normales.
 
+## Mis auriculares inalámbricos no muestran la batería
+
+Audio Switcher comprueba primero las propiedades genéricas de batería publicadas por Windows. Después examina los nodos de servicio Bluetooth PnP asociados al mismo contenedor físico, incluido el valor que utiliza la configuración Bluetooth de Windows 11. Por último, consulta los controles HID estándar de solo lectura, como `Battery Strength` y los campos de carga/capacidad de Battery System. Algunos auriculares Bluetooth y receptores USB admiten alguna de estas rutas, mientras que muchos receptores utilizan protocolos propietarios sin documentar. Si ninguna fuente segura ofrece un valor, las tarjetas y el resumen muestran un guion largo, la barra superior de Desktop conserva solo el icono y el widget Fullscreen puede ocultarse, en lugar de inventar una estimación. Vuelve a conectar el dispositivo y usa **Actualizar audio** para solicitar una actualización inmediata; en condiciones normales la batería se refresca automáticamente aproximadamente una vez por minuto.
+
+El diagnóstico de sesiones de audio de Mantenimiento incluye cada contenedor de audio, el proveedor de batería utilizado, el nodo Bluetooth PnP asociado, VID/PID HID y los controles estándar encontrados. Esta información permite añadir proveedores específicos de forma segura. Audio Switcher nunca envía comandos propietarios desconocidos durante la consulta automática de batería.
+
 ## Windows no tiene micrófono predeterminado
 
 Audio Switcher admite este estado. Las opciones de entrada pueden omitirse hasta que exista un dispositivo de grabación activo; la salida y el resto del menú del juego deben seguir funcionando. Actualiza a la última versión si al abrir el menú aparece un error relacionado con `GetDefaultRecordingDevice` o `0x80070490`.

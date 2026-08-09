@@ -13,11 +13,15 @@ The **Output** tab lists Windows playback devices. For each device you can confi
 
 The original Windows name remains visible in settings so you can identify the hardware.
 
+At the top of the tab, **Preferred output device** can select the output Audio Switcher applies whenever Playnite starts. Choose **Keep the Windows default** if Audio Switcher should leave the current Windows selection untouched.
+
 Each row also shows the endpoint state reported by Windows: **Available**, **Disabled**, **Disconnected**, **Not present**, or **Unavailable**. An inactive endpoint remains visible when it has a saved customization or is referenced by a game profile. Unused stale endpoints retained in the Windows device history are hidden from this settings page.
 
 ## Input devices
 
 The **Input** tab uses the same model for microphones, headset microphones, webcams, capture cards, and virtual recording devices. It supports friendly names, icons, visibility, and a default input level.
+
+Its **Preferred input device** selector works the same way at Playnite startup. Per-game output and input assignments can temporarily override these global preferences. With restore enabled, closing the game returns to the devices that were active before the profile was applied.
 
 ## Hidden devices
 

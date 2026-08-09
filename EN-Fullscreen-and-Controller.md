@@ -11,9 +11,9 @@ Open `Main menu > Extensions > Audio Switcher`.
 
 The native Playnite menu is text-only. Custom device icons are available to themes but are not rendered in this menu.
 
-## Preferred Fullscreen output
+## Preferred devices
 
-In the **Fullscreen** settings tab, you can select an output that Audio Switcher applies whenever Fullscreen starts. If no preferred output is selected, the current Windows default remains unchanged.
+Preferred devices are global rather than Fullscreen-only. Choose an optional output in **Devices > Output** and input in **Devices > Input**. Audio Switcher applies them when Playnite starts in either mode; per-game profiles can still override them temporarily.
 
 ## Optional controller shortcut
 

@@ -23,9 +23,9 @@ Enlace directo del complemento:
 ## Primera configuración
 
 1. Abre `Complementos > Configuración de extensiones > Genérico > Audio Switcher`.
-2. En **Salida**, renombra dispositivos, elige iconos opcionales, oculta los que no uses y, si quieres, define un volumen que se aplicará al activar cada dispositivo.
-3. Repite el proceso en **Entrada** para micrófonos y dispositivos de grabación.
-4. En **Pantalla completa**, decide si se aplicará una salida preferida al iniciar Fullscreen y si quieres activar el acceso directo del mando.
+2. En **Salida**, elige si quieres una salida preferida al iniciar Playnite, renombra dispositivos, selecciona iconos, oculta los que no uses y define un volumen opcional para cada dispositivo.
+3. Repite el proceso en **Entrada** para micrófonos y dispositivos de grabación. Elige **Mantener el predeterminado de Windows** cuando Audio Switcher no deba cambiar esa dirección al arrancar.
+4. En **Pantalla completa**, configura el acceso directo opcional del mando y las preferencias del widget de batería.
 5. Revisa **Notificaciones** y desactiva las categorías que no quieras ver.
 
 ## Cómo abrirlo

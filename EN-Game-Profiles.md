@@ -50,7 +50,7 @@ Windows may remember an application's mixer volume after the process closes. A s
 
 ## If no device is assigned
 
-An unassigned output or input is left unchanged. The game therefore uses the Windows default device active at launch, including a preferred Fullscreen output if one was applied.
+An unassigned output or input is left unchanged. The game therefore uses the Windows default device active at launch, including any preferred global output or input applied when Playnite started.
 
 If an assigned device is disabled, disconnected, or no longer present, Audio Switcher leaves the current Windows default unchanged and logs the fallback instead of failing the complete profile.
 

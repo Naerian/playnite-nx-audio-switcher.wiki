@@ -11,9 +11,9 @@ Abre `Menú principal > Extensiones > Audio Switcher`.
 
 El menú nativo de Playnite solo admite texto. Los iconos personalizados estan disponibles para los temas, pero no se muestran en este menú.
 
-## Salida preferida de Fullscreen
+## Dispositivos preferidos
 
-En la pestaña **Pantalla completa** puedes elegir una salida que Audio Switcher aplicará cada vez que se inicie Fullscreen. Si no seleccionas ninguna, se mantiene el dispositivo predeterminado actual de Windows.
+Los dispositivos preferidos son globales y no exclusivos de Fullscreen. Puedes elegir una salida opcional en **Dispositivos > Salida** y una entrada en **Dispositivos > Entrada**. Audio Switcher los aplica al iniciar Playnite en cualquier modo y los perfiles por juego aún pueden sustituirlos temporalmente.
 
 ## Acceso directo opcional del mando
 

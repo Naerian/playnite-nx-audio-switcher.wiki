@@ -13,6 +13,7 @@ Anade un `ContentControl` cuyo `x:Name` siga el formato `AudioSwitcher_<NombreDe
 
 ```xml
 <ContentControl x:Name="AudioSwitcher_OutputWidget" />
+<ContentControl x:Name="AudioSwitcher_BatteryWidget" />
 <ContentControl x:Name="AudioSwitcher_InputWidget" />
 <ContentControl x:Name="AudioSwitcher_GameVolumeWidget" />
 <ContentControl x:Name="AudioSwitcher_MediaMixer" />
@@ -32,6 +33,7 @@ Controles principales:
 | `AudioSwitcher_MediaSessionList` | Selección de una aplicación o sesión multimedia. |
 | `AudioSwitcher_MediaVolumeSlider` | Slider de la sesión multimedia seleccionada. |
 | `AudioSwitcher_OutputWidget` | Estado y controles compactos de salida. |
+| `AudioSwitcher_BatteryWidget` | Indicador de batería listo para usar con el icono y modo configurados. |
 | `AudioSwitcher_InputWidget` | Estado y controles compactos de entrada. |
 | `AudioSwitcher_GameVolumeWidget` | Estado y controles compactos del juego actual. |
 | `AudioSwitcher_MediaWidget` | Estado y controles compactos de la sesión multimedia seleccionada. |
@@ -75,12 +77,64 @@ La lista completa está en [Referencia de la API para temas](ES-Referencia-de-la
                 <StackPanel Orientation="Horizontal">
                     <Path Data="{Binding IconGeometry}" />
                     <TextBlock Text="{Binding Name}" />
+                    <TextBlock Margin="8,0,0,0" Text="{Binding BatteryLabel}" />
                 </StackPanel>
             </Button>
         </DataTemplate>
     </ItemsControl.ItemTemplate>
 </ItemsControl>
 ```
+
+`BatteryLabel` queda vacío cuando Windows no expone una batería, por lo que el enlace sencillo anterior es seguro. Para controlar exactamente el diseño, usa un `DataTrigger` del elemento enlazado a `HasBattery`; `BatteryPercent` contiene el valor numérico e `IsBatteryCharging` indica si está cargando. Para los dispositivos activos existen las propiedades raíz equivalentes `CurrentDeviceBatteryLabel`, `HasCurrentDeviceBattery`, `CurrentInputDeviceBatteryLabel` y `HasCurrentInputDeviceBattery`. Los widgets de salida/entrada y las listas incluidas ya muestran la batería automáticamente.
+
+## Widget de batería y diseños personalizados
+
+El widget incluido para Fullscreen representa siempre el dispositivo de salida predeterminado actual:
+
+```xml
+<ContentControl x:Name="AudioSwitcher_BatteryWidget" />
+```
+
+Se configura en `Audio Switcher > General > Fullscreen > Indicador de batería`:
+
+- **Icono y porcentaje** muestra ambas partes.
+- **Solo icono** omite el porcentaje.
+- **Solo porcentaje** omite el icono.
+- Al seleccionar **Ninguno** como icono del indicador se utiliza el icono del dispositivo de salida actual. Al seleccionar otro icono, este permanece fijo.
+- **Ocultar el widget de Fullscreen cuando no se informa de la batería** contrae el widget incluido mientras la batería de la salida actual no esté disponible.
+
+La opción de ocultar solo afecta al widget de Fullscreen. El indicador opcional de la barra superior de Desktop mantiene siempre visible su icono; si no hay lectura, simplemente omite el porcentaje. Al pasar el ratón muestra el nombre del dispositivo de salida actual y, al pulsarlo, abre la configuración del plugin.
+
+Para crear un diseño de batería completamente personalizado, enlaza directamente las propiedades raíz. Este ejemplo se oculta salvo que el dispositivo de salida actual tenga una lectura:
+
+```xml
+<StackPanel Orientation="Horizontal">
+    <StackPanel.Style>
+        <Style TargetType="StackPanel">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{PluginSettings Plugin=AudioSwitcher, Path=HasCurrentDeviceBattery}"
+                             Value="True">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </StackPanel.Style>
+
+    <Path Width="24"
+          Height="24"
+          Stretch="Uniform"
+          Data="{PluginSettings Plugin=AudioSwitcher, Path=BatteryIndicatorIconGeometry}" />
+    <TextBlock Margin="8,0,0,0"
+               Text="{PluginSettings Plugin=AudioSwitcher, Path=CurrentDeviceBatteryLabel}" />
+</StackPanel>
+```
+
+`CurrentDeviceBatteryPercent` vale de `0` a `100`, o `-1` cuando no está disponible. `CurrentDeviceBatteryLabel` está listo para mostrarse y queda vacío cuando no hay lectura; `IsCurrentDeviceBatteryCharging` indica el estado de carga. Las mismas propiedades existen para el dispositivo de entrada actual con el prefijo `CurrentInputDevice`.
+
+Los diseños que respeten la configuración pueden usar `BatteryIndicatorIconGeometry`, `BatteryIndicatorLabel`, `ShowBatteryIndicatorIcon`, `ShowBatteryIndicatorPercentage` y `ShouldShowBatteryIndicator`. `BatteryIndicatorLabel` utiliza un guion largo cuando no hay lectura pero el diseño configurado continúa visible. `SupportsDeviceBattery` solo confirma que este contrato de la API para temas está disponible; no garantiza que el hardware actual exponga una lectura.
+
+Los temas reciben las mismas propiedades públicas tanto si la lectura procede de las propiedades genéricas de dispositivos de Windows como de un dispositivo Bluetooth PnP emparejado, HID estándar o un proveedor futuro. La información de batería se actualiza aproximadamente una vez por minuto.
 
 ## Slider personalizado con TwoWay
 

@@ -6,6 +6,12 @@ Confirm that it is enabled and active in Windows. Then reopen the Audio Switcher
 
 Audio Switcher lists active endpoints. A disconnected or Windows-disabled endpoint is not shown in normal menus.
 
+## My wireless headset does not show a battery level
+
+Audio Switcher first checks generic battery properties published by Windows. It then examines the Bluetooth PnP service nodes associated with the same physical device container, including the battery byte used by Windows 11 Bluetooth settings. Finally, it checks read-only standard HID battery controls such as Generic Device Controls `Battery Strength` and Battery System state-of-charge/capacity fields. Some Bluetooth headsets and USB receivers support one of these routes, while many receivers use undocumented vendor protocols. If no safe source provides a value, device cards and the summary use an em dash, the Desktop top bar keeps only its icon, and the Fullscreen widget can hide itself instead of showing an unreliable estimate. Reconnect the device and use **Refresh audio** to request an immediate update; otherwise battery data refreshes automatically about once per minute.
+
+The maintenance audio-session diagnostic includes each audio container, the selected battery provider, matching Bluetooth PnP node, HID VID/PID and the standard battery controls discovered. This information can be used to add safe model-specific providers. Audio Switcher never sends unknown vendor commands as part of automatic battery polling.
+
 ## Windows has no default microphone
 
 Audio Switcher supports this state. Input options can be omitted until an active recording endpoint exists; output switching and the rest of the game menu should continue working. Update to the latest release if opening a game menu throws an error related to `GetDefaultRecordingDevice` or `0x80070490`.

@@ -13,11 +13,15 @@ La pestaña **Salida** muestra los dispositivos de reproducción de Windows. Par
 
 El nombre original de Windows sigue visible en la configuración para que puedas identificar el hardware.
 
+En la parte superior de la pestaña, **Dispositivo de salida preferido** permite seleccionar la salida que Audio Switcher aplicará al iniciar Playnite. Elige **Mantener el predeterminado de Windows** si quieres que Audio Switcher deje intacta la selección actual de Windows.
+
 Cada fila también muestra el estado que comunica Windows: **Disponible**, **Deshabilitado**, **Desconectado**, **No presente** o **No disponible**. Un endpoint inactivo permanece visible si tiene una personalización guardada o está asignado a un perfil de juego. Los endpoints antiguos sin uso que Windows conserva en su historial se ocultan en esta pantalla.
 
 ## Dispositivos de entrada
 
 La pestaña **Entrada** utiliza el mismo modelo para micrófonos, micrófonos de auriculares, webcams, capturadoras y dispositivos de grabación virtuales. Admite nombre personalizado, icono, visibilidad y nivel de entrada predeterminado.
+
+Su selector **Dispositivo de entrada preferido** funciona de la misma forma al iniciar Playnite. Las asignaciones de salida y entrada por juego pueden sustituir temporalmente estas preferencias globales. Si la restauración está activada, al cerrar el juego se recuperan los dispositivos que estaban activos antes de aplicar el perfil.
 
 ## Dispositivos ocultos
 
