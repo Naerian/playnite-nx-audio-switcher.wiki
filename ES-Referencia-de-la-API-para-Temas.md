@@ -75,7 +75,7 @@ Propiedades del indicador configurado para Fullscreen:
 
 | Propiedad | Significado |
 |---|---|
-| `BatteryIndicatorIconGeometry` | Icono fijo configurado, o el icono asignado al dispositivo de salida actual si se selecciona **Icono del dispositivo**; `null` si ese dispositivo no tiene ninguno asignado. |
+| `BatteryIndicatorIconGeometry` | Icono fijo configurado, o el icono asignado/sugerido para el dispositivo de salida actual si se selecciona **Icono del dispositivo**, con el icono de altavoz predeterminado como alternativa. |
 | `BatteryIndicatorLabel` | Porcentaje de la salida actual, o un guion largo cuando no está disponible. |
 | `ShowBatteryIndicatorIcon` | `false` en el modo **Solo porcentaje**. |
 | `ShowBatteryIndicatorPercentage` | `false` en el modo **Solo icono**. |
