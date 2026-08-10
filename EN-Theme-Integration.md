@@ -95,12 +95,12 @@ The bundled Fullscreen widget always represents the current default output devic
 <ContentControl x:Name="AudioSwitcher_BatteryWidget" />
 ```
 
-Configure it in `Audio Switcher > General > Fullscreen > Battery indicator`:
+Configure it in `Audio Switcher > General > Battery > Battery indicator`:
 
 - **Icon and percentage** displays both parts.
 - **Icon only** omits the percentage.
 - **Percentage only** omits the icon.
-- Selecting **None** as the indicator icon follows the current output device icon. Selecting another icon keeps that fixed icon.
+- Selecting **Device icon** uses the icon assigned to the current output device. If that device has no assigned icon, no icon is shown. Selecting another icon keeps that fixed icon.
 - **Hide the Fullscreen widget when no battery is reported** collapses the bundled widget while the current output battery is unavailable.
 
 The hide option applies only to the Fullscreen widget. The optional Desktop top-bar indicator always keeps its icon visible; when no reading is available, it simply omits the percentage. Hovering it shows the current output device name, and clicking it opens the plugin settings.

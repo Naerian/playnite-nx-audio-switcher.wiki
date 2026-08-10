@@ -17,7 +17,7 @@ Audio Switcher is a Playnite extension for Windows audio control from Desktop mo
 
 The first settings page summarizes the current output and input devices, their volume, mute state, and battery value, plus configured game profiles, manual audio-process associations, Spatial Sound status, and the number of active playback sessions. The Output and Input device cards use the same battery presentation. An em dash means Windows did not report a value, while `0%` is reserved for a real empty-battery reading. Use **Refresh audio** after connecting a device or starting an application to update the snapshot and device lists.
 
-Under **General > Fullscreen**, the battery indicator can also be enabled in the Desktop top bar. While enabled, Desktop always shows its icon, adds the percentage only when a real battery value is available, shows the current output device in a tooltip when hovered, and opens Audio Switcher settings when clicked. The Fullscreen `AudioSwitcher_BatteryWidget` continues to follow the configured icon/percentage mode and hide-when-unavailable option, so theme authors can place it wherever their layout allows.
+Under **General > Battery**, the battery indicator can also be enabled in the Desktop top bar and battery information can be refreshed manually after connecting a device. While enabled, Desktop always shows its icon, adds the percentage only when a real battery value is available, shows the current output device in a tooltip when hovered, and opens Audio Switcher settings when clicked. The Fullscreen `AudioSwitcher_BatteryWidget` continues to follow the configured icon/percentage mode and hide-when-unavailable option, so theme authors can place it wherever their layout allows.
 
 ## Designed for Fullscreen
 

@@ -75,7 +75,7 @@ Configured Fullscreen indicator properties:
 
 | Property | Meaning |
 |---|---|
-| `BatteryIndicatorIconGeometry` | Fixed configured icon, or current output device icon when **None** is selected. |
+| `BatteryIndicatorIconGeometry` | Fixed configured icon, or the icon assigned to the current output device when **Device icon** is selected; `null` when that device has no assigned icon. |
 | `BatteryIndicatorLabel` | Current output percentage, or an em dash when unavailable. |
 | `ShowBatteryIndicatorIcon` | `false` in **Percentage only** mode. |
 | `ShowBatteryIndicatorPercentage` | `false` in **Icon only** mode. |

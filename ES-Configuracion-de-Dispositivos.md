@@ -9,17 +9,19 @@ La pestaña **Salida** muestra los dispositivos de reproducción de Windows. Par
 - Un nombre personalizado que Audio Switcher usará en lugar del nombre de Windows.
 - Un icono opcional incluido con la extensión.
 - Si el dispositivo sera visible en los listados normales de Audio Switcher.
-- Un volumen opcional que se aplicará al convertirlo en la salida predeterminada.
+- Un volumen personalizado opcional que se aplicará al convertirlo en la salida predeterminada.
 
 El nombre original de Windows sigue visible en la configuración para que puedas identificar el hardware.
 
 En la parte superior de la pestaña, **Dispositivo de salida preferido** permite seleccionar la salida que Audio Switcher aplicará al iniciar Playnite. Elige **Mantener el predeterminado de Windows** si quieres que Audio Switcher deje intacta la selección actual de Windows.
 
+El bloque **Dispositivos del sistema** reúne todos los endpoints en una misma tarjeta temática y los separa mediante el color de borde del tema. Cada fila destaca las etiquetas **Dispositivo**, **Estado** y **Batería**. La batería aparece en verde mientras carga o supera el 50 %, en amarillo entre el 21 % y el 50 %, en rojo con un 20 % o menos y atenuada cuando Windows no proporciona una lectura.
+
 Cada fila también muestra el estado que comunica Windows: **Disponible**, **Deshabilitado**, **Desconectado**, **No presente** o **No disponible**. Un endpoint inactivo permanece visible si tiene una personalización guardada o está asignado a un perfil de juego. Los endpoints antiguos sin uso que Windows conserva en su historial se ocultan en esta pantalla.
 
 ## Dispositivos de entrada
 
-La pestaña **Entrada** utiliza el mismo modelo para micrófonos, micrófonos de auriculares, webcams, capturadoras y dispositivos de grabación virtuales. Admite nombre personalizado, icono, visibilidad y nivel de entrada predeterminado.
+La pestaña **Entrada** utiliza el mismo modelo para micrófonos, micrófonos de auriculares, webcams, capturadoras y dispositivos de grabación virtuales. Admite nombre personalizado, icono, visibilidad y volumen personalizado.
 
 Su selector **Dispositivo de entrada preferido** funciona de la misma forma al iniciar Playnite. Las asignaciones de salida y entrada por juego pueden sustituir temporalmente estas preferencias globales. Si la restauración está activada, al cerrar el juego se recuperan los dispositivos que estaban activos antes de aplicar el perfil.
 
