@@ -13,7 +13,7 @@ The **Output** tab lists Windows playback devices. For each device you can confi
 
 The original Windows name remains visible in settings so you can identify the hardware.
 
-At the top of the tab, **Preferred output device** can select the output Audio Switcher applies whenever Playnite starts. Choose **Keep the Windows default** if Audio Switcher should leave the current Windows selection untouched.
+At the top of the tab, **Preferred output device** can select the output Audio Switcher applies whenever Playnite starts. Choose **Keep the Windows default** if Audio Switcher should leave the current Windows selection untouched. This also preserves a Bluetooth, streaming, or other device selected by Windows when switching between Playnite Desktop and Fullscreen.
 
 The **System devices** block keeps all endpoints in one themed card and separates them with the theme border color. Each row shows **Device**, **Status**, and **Battery** as emphasized labels. Battery values are green while charging or above 50%, yellow from 21% to 50%, red at 20% or below, and muted when Windows does not provide a reading.
 

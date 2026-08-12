@@ -13,7 +13,7 @@ La pestaña **Salida** muestra los dispositivos de reproducción de Windows. Par
 
 El nombre original de Windows sigue visible en la configuración para que puedas identificar el hardware.
 
-En la parte superior de la pestaña, **Dispositivo de salida preferido** permite seleccionar la salida que Audio Switcher aplicará al iniciar Playnite. Elige **Mantener el predeterminado de Windows** si quieres que Audio Switcher deje intacta la selección actual de Windows.
+En la parte superior de la pestaña, **Dispositivo de salida preferido** permite seleccionar la salida que Audio Switcher aplicará al iniciar Playnite. Elige **Mantener el predeterminado de Windows** si quieres que Audio Switcher deje intacta la selección actual de Windows. Esto también conserva un dispositivo Bluetooth, de streaming o de otro tipo seleccionado por Windows al cambiar entre Playnite Desktop y Fullscreen.
 
 El bloque **Dispositivos del sistema** reúne todos los endpoints en una misma tarjeta temática y los separa mediante el color de borde del tema. Cada fila destaca las etiquetas **Dispositivo**, **Estado** y **Batería**. La batería aparece en verde mientras carga o supera el 50 %, en amarillo entre el 21 % y el 50 %, en rojo con un 20 % o menos y atenuada cuando Windows no proporciona una lectura.
 
