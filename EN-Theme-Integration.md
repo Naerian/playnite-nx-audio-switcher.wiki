@@ -95,7 +95,7 @@ The bundled Fullscreen widget always represents the current default output devic
 <ContentControl x:Name="AudioSwitcher_BatteryWidget" />
 ```
 
-Configure it in `Audio Switcher > General > Battery > Battery indicator`:
+Configure it in `Audio Switcher > General > Battery > Fullscreen battery widget`:
 
 - **Icon and percentage** displays both parts.
 - **Icon only** omits the percentage.
@@ -103,7 +103,7 @@ Configure it in `Audio Switcher > General > Battery > Battery indicator`:
 - Selecting **Device icon** uses the icon assigned or suggested for the current output device. If neither is available, the default speaker icon is shown. Selecting another icon keeps that fixed icon.
 - **Hide the Fullscreen widget when no battery is reported** collapses the bundled widget while the current output battery is unavailable.
 
-The hide option applies only to the Fullscreen widget. The optional Desktop top-bar indicator always keeps its icon visible; when no reading is available, it simply omits the percentage. Hovering it shows the current output device name, and clicking it opens the plugin settings.
+The Fullscreen settings above affect only `AudioSwitcher_BatteryWidget`. The Desktop top-bar integration is configured independently: enable it under **General > Desktop**, select its base icon there, then choose its battery presentation under **General > Battery > Battery in Desktop**. Desktop can show only the icon, icon plus percentage, or percentage instead of the icon. The last mode restores the base icon when no real battery value is available. Hovering the Desktop item shows the current output device name, and clicking it opens the plugin settings.
 
 For a fully custom battery layout, bind directly to the root properties. This example hides itself unless the current output device has a reading:
 
@@ -133,6 +133,8 @@ For a fully custom battery layout, bind directly to the root properties. This ex
 `CurrentDeviceBatteryPercent` is `0`–`100`, or `-1` when unavailable. `CurrentDeviceBatteryLabel` is ready for display and is empty when unavailable; `IsCurrentDeviceBatteryCharging` exposes the charging state. The same properties exist for the current input device with the `CurrentInputDevice` prefix.
 
 Configuration-aware layouts can use `BatteryIndicatorIconGeometry`, `BatteryIndicatorLabel`, `ShowBatteryIndicatorIcon`, `ShowBatteryIndicatorPercentage`, and `ShouldShowBatteryIndicator`. `BatteryIndicatorLabel` uses an em dash when the reading is unavailable but the configured layout remains visible. `SupportsDeviceBattery` only confirms that this theme API contract is available; it does not guarantee that the current hardware exposes a reading.
+
+The resolved Desktop top-bar state is also exposed through `DesktopIndicatorIconGeometry`, `ShowDesktopIndicatorIcon`, `ShowDesktopIndicatorPercentage`, and `ShouldShowDesktopIndicator`. Themes can check `SupportsDesktopIndicatorConfiguration` before depending on these API 1.3.0 properties.
 
 Themes receive the same public properties whether the reading comes from generic Windows device properties, a matched Bluetooth PnP device, standard HID, or a future provider. Battery information is refreshed approximately once per minute.
 

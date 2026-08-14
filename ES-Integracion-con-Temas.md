@@ -95,7 +95,7 @@ El widget incluido para Fullscreen representa siempre el dispositivo de salida p
 <ContentControl x:Name="AudioSwitcher_BatteryWidget" />
 ```
 
-Se configura en `Audio Switcher > General > Batería > Indicador de batería`:
+Se configura en `Audio Switcher > General > Batería > Widget de batería de la vista de pantalla completa`:
 
 - **Icono y porcentaje** muestra ambas partes.
 - **Solo icono** omite el porcentaje.
@@ -103,7 +103,7 @@ Se configura en `Audio Switcher > General > Batería > Indicador de batería`:
 - Al seleccionar **Icono del dispositivo** se utiliza el icono asignado o sugerido para el dispositivo de salida actual. Si no hay ninguno disponible, se muestra el icono de altavoz predeterminado. Al seleccionar otro icono, este permanece fijo.
 - **Ocultar el widget de Fullscreen cuando no se informa de la batería** contrae el widget incluido mientras la batería de la salida actual no esté disponible.
 
-La opción de ocultar solo afecta al widget de Fullscreen. El indicador opcional de la barra superior de Desktop mantiene siempre visible su icono; si no hay lectura, simplemente omite el porcentaje. Al pasar el ratón muestra el nombre del dispositivo de salida actual y, al pulsarlo, abre la configuración del plugin.
+Los ajustes de la vista de pantalla completa anteriores solo afectan a `AudioSwitcher_BatteryWidget`. La **Integración en la barra superior de la vista de escritorio** se configura por separado: se activa en **General > Escritorio**, allí se elige su icono base y después se define la presentación en **General > Batería > Batería en la vista de escritorio**. La vista de escritorio puede mostrar solo el icono, el icono más el porcentaje o el porcentaje en lugar del icono. Este último modo recupera el icono base cuando no existe una lectura real. Al pasar el ratón por el elemento se muestra el nombre del dispositivo de salida actual y, al pulsarlo, se abre la configuración del plugin.
 
 Para crear un diseño de batería completamente personalizado, enlaza directamente las propiedades raíz. Este ejemplo se oculta salvo que el dispositivo de salida actual tenga una lectura:
 
@@ -133,6 +133,8 @@ Para crear un diseño de batería completamente personalizado, enlaza directamen
 `CurrentDeviceBatteryPercent` vale de `0` a `100`, o `-1` cuando no está disponible. `CurrentDeviceBatteryLabel` está listo para mostrarse y queda vacío cuando no hay lectura; `IsCurrentDeviceBatteryCharging` indica el estado de carga. Las mismas propiedades existen para el dispositivo de entrada actual con el prefijo `CurrentInputDevice`.
 
 Los diseños que respeten la configuración pueden usar `BatteryIndicatorIconGeometry`, `BatteryIndicatorLabel`, `ShowBatteryIndicatorIcon`, `ShowBatteryIndicatorPercentage` y `ShouldShowBatteryIndicator`. `BatteryIndicatorLabel` utiliza un guion largo cuando no hay lectura pero el diseño configurado continúa visible. `SupportsDeviceBattery` solo confirma que este contrato de la API para temas está disponible; no garantiza que el hardware actual exponga una lectura.
+
+El estado ya resuelto de la barra superior de Desktop también se expone mediante `DesktopIndicatorIconGeometry`, `ShowDesktopIndicatorIcon`, `ShowDesktopIndicatorPercentage` y `ShouldShowDesktopIndicator`. Los temas pueden comprobar `SupportsDesktopIndicatorConfiguration` antes de depender de estas propiedades de la API 1.3.0.
 
 Los temas reciben las mismas propiedades públicas tanto si la lectura procede de las propiedades genéricas de dispositivos de Windows como de un dispositivo Bluetooth PnP emparejado, HID estándar o un proveedor futuro. La información de batería se actualiza aproximadamente una vez por minuto.
 

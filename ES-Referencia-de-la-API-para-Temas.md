@@ -2,7 +2,7 @@
 
 ## Versión y capacidades de la API
 
-`ApiVersion` identifica el contrato formal para temas. Audio Switcher expone la versión de API `1.2.0`. Un tema puede comprobar `SupportsOutputDevices`, `SupportsInputDevices`, `SupportsMasterVolume`, `SupportsInputVolume`, `SupportsGameVolume`, `SupportsMediaSessions`, `SupportsSpatialSound`, `SupportsDeviceStates`, `SupportsKnownDevices`, `SupportsAvailabilityStates` y `SupportsDeviceBattery` antes de mostrar una integración opcional.
+`ApiVersion` identifica el contrato formal para temas. Audio Switcher expone la versión de API `1.3.0`. Un tema puede comprobar `SupportsOutputDevices`, `SupportsInputDevices`, `SupportsMasterVolume`, `SupportsInputVolume`, `SupportsGameVolume`, `SupportsMediaSessions`, `SupportsSpatialSound`, `SupportsDeviceStates`, `SupportsKnownDevices`, `SupportsAvailabilityStates`, `SupportsDeviceBattery` y `SupportsDesktopIndicatorConfiguration` antes de mostrar una integración opcional.
 
 Los enlaces usan este formato:
 
@@ -54,7 +54,7 @@ Usa los datos del propio Playnite para la portada y los metadatos. Audio Switche
 
 ## Selector, estado y configuración
 
-`IsSelectorOpen`, `HighlightedDeviceIndex`, `LastChangeType`, `LastChangeMessage`, `LastChangeAt`, `LastChangeIconGeometry`, `VolumeStepPercent`, `BatteryIndicatorIconGeometry`, `BatteryIndicatorLabel`, `ShowBatteryIndicatorIcon`, `ShowBatteryIndicatorPercentage`, `ShouldShowBatteryIndicator`, `HasAudioError` y `LastAudioError`.
+`IsSelectorOpen`, `HighlightedDeviceIndex`, `LastChangeType`, `LastChangeMessage`, `LastChangeAt`, `LastChangeIconGeometry`, `VolumeStepPercent`, `BatteryIndicatorIconGeometry`, `BatteryIndicatorLabel`, `ShowBatteryIndicatorIcon`, `ShowBatteryIndicatorPercentage`, `ShouldShowBatteryIndicator`, `DesktopIndicatorIconGeometry`, `ShowDesktopIndicatorIcon`, `ShowDesktopIndicatorPercentage`, `ShouldShowDesktopIndicator`, `HasAudioError` y `LastAudioError`.
 
 ## Contrato de batería
 
@@ -81,7 +81,18 @@ Propiedades del indicador configurado para Fullscreen:
 | `ShowBatteryIndicatorPercentage` | `false` en el modo **Solo icono**. |
 | `ShouldShowBatteryIndicator` | Respeta la opción de Fullscreen «ocultar cuando no esté disponible». |
 
-El control incluido `AudioSwitcher_BatteryWidget` consume estas propiedades que respetan la configuración. El indicador de la barra superior de Desktop se comporta de forma intencionadamente distinta: siempre muestra su icono, solo presenta un porcentaje cuando existe una lectura real, muestra el nombre del dispositivo de salida actual en su tooltip y abre la configuración del plugin al pulsarlo.
+El control incluido `AudioSwitcher_BatteryWidget` consume estas propiedades y la configuración independiente de Fullscreen.
+
+Propiedades configuradas de la barra superior de Desktop añadidas en la API 1.3.0:
+
+| Propiedad | Significado |
+|---|---|
+| `DesktopIndicatorIconGeometry` | Icono fijo o del dispositivo actual ya resuelto, con el altavoz predeterminado como última alternativa. |
+| `ShowDesktopIndicatorIcon` | Indica si el modo configurado para Desktop debe mostrar ahora el icono. |
+| `ShowDesktopIndicatorPercentage` | Indica si debe mostrarse ahora un porcentaje real de batería. |
+| `ShouldShowDesktopIndicator` | Indica si el elemento de Desktop tiene contenido y debe permanecer visible. |
+
+El modo de Desktop es independiente de Fullscreen. **Mostrar porcentaje en lugar del icono** muestra solo el porcentaje cuando está disponible y recupera el icono cuando no lo está. El tooltip del elemento muestra el dispositivo de salida actual y, al pulsarlo, abre la configuración del plugin.
 
 Los datos de batería se actualizan aproximadamente una vez por minuto. El proveedor no forma parte del contrato para temas: las propiedades genéricas de dispositivos de Windows, los dispositivos Bluetooth PnP emparejados, HID estándar y los proveedores futuros rellenan los mismos campos públicos. El diagnóstico expone la fuente real cuando sea necesario investigar problemas.
 

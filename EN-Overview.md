@@ -17,7 +17,9 @@ Audio Switcher is a Playnite extension for Windows audio control from Desktop mo
 
 The first settings page summarizes the current output and input devices, their volume, mute state, and battery value, plus configured game profiles, manual audio-process associations, Spatial Sound status, and the number of active playback sessions. The Output and Input device cards use the same battery presentation. An em dash means Windows did not report a value, while `0%` is reserved for a real empty-battery reading. Use **Refresh audio** after connecting a device or starting an application to update the snapshot and device lists.
 
-Under **General > Battery**, the battery indicator can also be enabled in the Desktop top bar and battery information can be refreshed manually after connecting a device. While enabled, Desktop always shows its icon, adds the percentage only when a real battery value is available, shows the current output device in a tooltip when hovered, and opens Audio Switcher settings when clicked. The Fullscreen `AudioSwitcher_BatteryWidget` continues to follow the configured icon/percentage mode and hide-when-unavailable option, so theme authors can place it wherever their layout allows.
+Under **General > Desktop**, Audio Switcher can remain available in Playnite's Desktop top bar. The user can choose a fixed icon or **Device icon**, which follows the active output device and falls back to the default speaker icon. Hovering shows the current output device and clicking opens Audio Switcher settings.
+
+Under **General > Battery**, Desktop can keep the icon without battery information, show icon and percentage, or replace the icon with the percentage. The last mode restores the configured icon automatically whenever Windows does not report a battery, so the settings shortcut never disappears unexpectedly. These Desktop choices are disabled with an explanatory notice when the Desktop integration is off. The Fullscreen `AudioSwitcher_BatteryWidget` keeps its own independent display mode, icon, and hide-when-unavailable option.
 
 ## Designed for Fullscreen
 
