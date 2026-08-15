@@ -15,7 +15,7 @@ The original Windows name remains visible in settings so you can identify the ha
 
 At the top of the tab, **Preferred output device** can select the output Audio Switcher applies whenever Playnite starts. Choose **Keep the Windows default** if Audio Switcher should leave the current Windows selection untouched. This also preserves a Bluetooth, streaming, or other device selected by Windows when switching between Playnite Desktop and Fullscreen.
 
-The **System devices** block keeps all endpoints in one themed card and separates them with the theme border color. Each row shows **Device**, **Status**, and **Battery** as emphasized labels. Battery values are green while charging or above 50%, yellow from 21% to 50%, red at 20% or below, and muted when Windows does not provide a reading.
+The **System devices** block keeps all endpoints in one themed card and separates them with the theme border color. Each row shows **Device**, **Status**, and **Battery** as emphasized labels. Battery values use the same semantic palette as Session Controller Manager: red at 0%, orange from 1% to 20%, yellow from 21% to 50%, and green from 51% to 100% or while charging. An unavailable reading uses neutral gray. Labels keep the active theme text color while only the battery value is color-coded, improving readability across themes.
 
 Each row also shows the endpoint state reported by Windows: **Available**, **Disabled**, **Disconnected**, **Not present**, or **Unavailable**. An inactive endpoint remains visible when it has a saved customization or is referenced by a game profile. Unused stale endpoints retained in the Windows device history are hidden from this settings page.
 

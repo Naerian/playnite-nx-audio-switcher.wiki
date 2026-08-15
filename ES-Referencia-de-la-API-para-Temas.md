@@ -2,7 +2,7 @@
 
 ## Versión y capacidades de la API
 
-`ApiVersion` identifica el contrato formal para temas. Audio Switcher expone la versión de API `1.3.0`. Un tema puede comprobar `SupportsOutputDevices`, `SupportsInputDevices`, `SupportsMasterVolume`, `SupportsInputVolume`, `SupportsGameVolume`, `SupportsMediaSessions`, `SupportsSpatialSound`, `SupportsDeviceStates`, `SupportsKnownDevices`, `SupportsAvailabilityStates`, `SupportsDeviceBattery` y `SupportsDesktopIndicatorConfiguration` antes de mostrar una integración opcional.
+`ApiVersion` identifica el contrato formal para temas. Audio Switcher expone la versión de API `1.4.0`. Un tema puede comprobar `SupportsOutputDevices`, `SupportsInputDevices`, `SupportsMasterVolume`, `SupportsInputVolume`, `SupportsGameVolume`, `SupportsMediaSessions`, `SupportsSpatialSound`, `SupportsDeviceStates`, `SupportsKnownDevices`, `SupportsAvailabilityStates`, `SupportsDeviceBattery`, `SupportsDesktopIndicatorConfiguration` y `SupportsDesktopBatteryColor` antes de mostrar una integración opcional.
 
 Los enlaces usan este formato:
 
@@ -54,7 +54,7 @@ Usa los datos del propio Playnite para la portada y los metadatos. Audio Switche
 
 ## Selector, estado y configuración
 
-`IsSelectorOpen`, `HighlightedDeviceIndex`, `LastChangeType`, `LastChangeMessage`, `LastChangeAt`, `LastChangeIconGeometry`, `VolumeStepPercent`, `BatteryIndicatorIconGeometry`, `BatteryIndicatorLabel`, `ShowBatteryIndicatorIcon`, `ShowBatteryIndicatorPercentage`, `ShouldShowBatteryIndicator`, `DesktopIndicatorIconGeometry`, `ShowDesktopIndicatorIcon`, `ShowDesktopIndicatorPercentage`, `ShouldShowDesktopIndicator`, `HasAudioError` y `LastAudioError`.
+`IsSelectorOpen`, `HighlightedDeviceIndex`, `LastChangeType`, `LastChangeMessage`, `LastChangeAt`, `LastChangeIconGeometry`, `VolumeStepPercent`, `BatteryIndicatorIconGeometry`, `BatteryIndicatorLabel`, `ShowBatteryIndicatorIcon`, `ShowBatteryIndicatorPercentage`, `ShouldShowBatteryIndicator`, `DesktopIndicatorIconGeometry`, `ShowDesktopIndicatorIcon`, `ShowDesktopIndicatorPercentage`, `ShouldShowDesktopIndicator`, `DesktopIndicatorBatteryBrush`, `UseDesktopBatteryColor`, `HasAudioError` y `LastAudioError`.
 
 ## Contrato de batería
 
@@ -91,8 +91,10 @@ Propiedades configuradas de la barra superior de Desktop añadidas en la API 1.3
 | `ShowDesktopIndicatorIcon` | Indica si el modo configurado para Desktop debe mostrar ahora el icono. |
 | `ShowDesktopIndicatorPercentage` | Indica si debe mostrarse ahora un porcentaje real de batería. |
 | `ShouldShowDesktopIndicator` | Indica si el elemento de Desktop tiene contenido y debe permanecer visible. |
+| `DesktopIndicatorBatteryBrush` | Color semántico de batería: rojo al 0 %, naranja del 1 % al 20 %, amarillo del 21 % al 50 % y verde del 51 % al 100 % o mientras carga. |
+| `UseDesktopBatteryColor` | Solo vale `true` cuando el usuario activa el color semántico y existe una lectura real de batería. |
 
-El modo de Desktop es independiente de Fullscreen. **Mostrar porcentaje en lugar del icono** muestra solo el porcentaje cuando está disponible y recupera el icono cuando no lo está. El tooltip del elemento muestra el dispositivo de salida actual y, al pulsarlo, abre la configuración del plugin.
+Las cuatro primeras propiedades se añadieron en la API 1.3.0; el color y su estado se incorporan en la API 1.4.0. El modo de Desktop es independiente de Fullscreen. **Mostrar porcentaje en lugar del icono** muestra solo el porcentaje cuando está disponible y recupera el icono cuando no lo está. El tooltip del elemento muestra el dispositivo de salida actual y, al pulsarlo, abre la configuración del plugin.
 
 Los datos de batería se actualizan aproximadamente una vez por minuto. El proveedor no forma parte del contrato para temas: las propiedades genéricas de dispositivos de Windows, los dispositivos Bluetooth PnP emparejados, HID estándar y los proveedores futuros rellenan los mismos campos públicos. El diagnóstico expone la fuente real cuando sea necesario investigar problemas.
 

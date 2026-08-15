@@ -2,7 +2,7 @@
 
 ## API version and capabilities
 
-`ApiVersion` identifies the formal theme contract. Audio Switcher exposes API version `1.3.0`. Themes can check `SupportsOutputDevices`, `SupportsInputDevices`, `SupportsMasterVolume`, `SupportsInputVolume`, `SupportsGameVolume`, `SupportsMediaSessions`, `SupportsSpatialSound`, `SupportsDeviceStates`, `SupportsKnownDevices`, `SupportsAvailabilityStates`, `SupportsDeviceBattery`, and `SupportsDesktopIndicatorConfiguration` before showing an optional integration.
+`ApiVersion` identifies the formal theme contract. Audio Switcher exposes API version `1.4.0`. Themes can check `SupportsOutputDevices`, `SupportsInputDevices`, `SupportsMasterVolume`, `SupportsInputVolume`, `SupportsGameVolume`, `SupportsMediaSessions`, `SupportsSpatialSound`, `SupportsDeviceStates`, `SupportsKnownDevices`, `SupportsAvailabilityStates`, `SupportsDeviceBattery`, `SupportsDesktopIndicatorConfiguration`, and `SupportsDesktopBatteryColor` before showing an optional integration.
 
 Bindings use this form:
 
@@ -54,7 +54,7 @@ Use Playnite's own game data for cover art and library metadata. Audio Switcher 
 
 ## Selector, status, and settings properties
 
-`IsSelectorOpen`, `HighlightedDeviceIndex`, `LastChangeType`, `LastChangeMessage`, `LastChangeAt`, `LastChangeIconGeometry`, `VolumeStepPercent`, `BatteryIndicatorIconGeometry`, `BatteryIndicatorLabel`, `ShowBatteryIndicatorIcon`, `ShowBatteryIndicatorPercentage`, `ShouldShowBatteryIndicator`, `DesktopIndicatorIconGeometry`, `ShowDesktopIndicatorIcon`, `ShowDesktopIndicatorPercentage`, `ShouldShowDesktopIndicator`, `HasAudioError`, and `LastAudioError`.
+`IsSelectorOpen`, `HighlightedDeviceIndex`, `LastChangeType`, `LastChangeMessage`, `LastChangeAt`, `LastChangeIconGeometry`, `VolumeStepPercent`, `BatteryIndicatorIconGeometry`, `BatteryIndicatorLabel`, `ShowBatteryIndicatorIcon`, `ShowBatteryIndicatorPercentage`, `ShouldShowBatteryIndicator`, `DesktopIndicatorIconGeometry`, `ShowDesktopIndicatorIcon`, `ShowDesktopIndicatorPercentage`, `ShouldShowDesktopIndicator`, `DesktopIndicatorBatteryBrush`, `UseDesktopBatteryColor`, `HasAudioError`, and `LastAudioError`.
 
 ## Battery contract
 
@@ -91,8 +91,10 @@ Configured Desktop top-bar properties added in API 1.3.0:
 | `ShowDesktopIndicatorIcon` | Whether the configured Desktop mode currently shows the icon. |
 | `ShowDesktopIndicatorPercentage` | Whether a real battery percentage should currently be shown. |
 | `ShouldShowDesktopIndicator` | Whether the Desktop item has content and should remain visible. |
+| `DesktopIndicatorBatteryBrush` | Semantic battery brush: red at 0%, orange at 1–20%, yellow at 21–50%, and green at 51–100% or while charging. |
+| `UseDesktopBatteryColor` | `true` only when the user enabled semantic coloring and a real battery reading is available. |
 
-The Desktop mode is independent from Fullscreen. **Show percentage instead of the icon** shows only the percentage when available and restores the icon when it is unavailable. The item's tooltip shows the current output device name, and clicking it opens plugin settings.
+The first four properties were added in API 1.3.0; the brush and color-state properties were added in API 1.4.0. The Desktop mode is independent from Fullscreen. **Show percentage instead of the icon** shows only the percentage when available and restores the icon when it is unavailable. The item's tooltip shows the current output device name, and clicking it opens plugin settings.
 
 Battery data is refreshed approximately once per minute. Its provider is not part of the theme contract: generic Windows device properties, matched Bluetooth PnP devices, standard HID, and future providers all populate the same public fields. Diagnostics expose the actual source when troubleshooting is needed.
 
