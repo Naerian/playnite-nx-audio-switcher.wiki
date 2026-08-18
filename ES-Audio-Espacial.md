@@ -11,7 +11,7 @@ Descarga la herramienta directamente desde NirSoft y guárdala en una carpeta pe
 
 ## Configuración
 
-1. Abre la configuración de Audio Switcher y selecciona **Audio espacial**.
+1. Abre la configuración de Audio Switcher y selecciona **General > Audio espacial**.
 2. Activa la integración experimental.
 3. Usa **Examinar** para seleccionar `SoundVolumeView.exe` o `svcl.exe`.
 4. Usa la acción de prueba o estado para comprobar que el ejecutable existe y tiene un nombre reconocido.

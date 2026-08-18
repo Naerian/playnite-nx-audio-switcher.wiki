@@ -2,7 +2,7 @@
 
 ## No aparece un dispositivo
 
-Comprueba que está activo y habilitado en Windows. Vuelve a abrir el menú o la configuración de Audio Switcher para refrescar el listado. Revisa también si está oculto en la pestaña **Salida** o **Entrada**.
+Comprueba que está activo y habilitado en Windows. Vuelve a abrir el menú o la configuración de Audio Switcher para refrescar el listado. Revisa también si está oculto en **Dispositivos > Salida** o **Dispositivos > Entrada**.
 
 Audio Switcher muestra endpoints activos. Un dispositivo desconectado o desactivado desde Windows no aparece en los menús normales.
 

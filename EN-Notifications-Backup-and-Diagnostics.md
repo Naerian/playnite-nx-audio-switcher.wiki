@@ -2,7 +2,7 @@
 
 ## Notifications
 
-The **Notifications** settings tab contains a master switch and separate categories for:
+The **Notifications** settings tab contains a master switch. Open **Notifications by change type** for separate categories:
 
 - Output device changes.
 - Input device changes.

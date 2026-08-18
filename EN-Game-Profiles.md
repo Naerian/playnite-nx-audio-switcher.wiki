@@ -16,7 +16,7 @@ The current or assigned option is marked in each submenu. Use **Reset game profi
 
 ## Central profile manager
 
-Open `Add-ons > Extension settings > Generic > Audio Switcher > Game profiles` to review every saved profile in one place. Each row can change the output, input, Spatial Sound mode, and game volume, or mark the complete profile for removal after confirmation. Changes are committed only when the settings dialog is saved; canceling the dialog restores any profile removed only from the on-screen list. Profiles whose game has been removed from the Playnite library remain visible as unknown games so they can be cleaned up safely.
+Open `Add-ons > Extension settings > Generic > Audio Switcher > General > Game profiles` to review every saved profile in one place. Each row can change the output, input, Spatial Sound mode, and game volume, or mark the complete profile for removal after confirmation. Changes are committed only when the settings dialog is saved; canceling the dialog restores any profile removed only from the on-screen list. Profiles whose game has been removed from the Playnite library remain visible as unknown games so they can be cleaned up safely.
 
 The same row contains an optional **Audio process** selector. Use **Browse** to select a known `.exe` while the game is closed, or start the game, make it produce sound, press **Detect**, and select the executable that owns its active session. Keep **Automatic detection** for games that already work normally.
 

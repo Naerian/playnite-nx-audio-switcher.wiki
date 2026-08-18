@@ -17,7 +17,7 @@ Los dispositivos preferidos son globales y no exclusivos de Fullscreen. Puedes e
 
 ## Acceso directo opcional del mando
 
-El acceso `Back + RB` está desactivado por defecto. Al activarlo, alterna entre los dispositivos de salida visibles.
+El acceso `Back + RB` está desactivado por defecto. Actívalo en **General > Pantalla completa**. Al activarlo, alterna entre los dispositivos de salida visibles.
 
 - Con **Alternar todos los dispositivos** activado, participan todos los dispositivos visibles.
 - Si está desactivado, solo participan los dispositivos visibles con nombre personalizado.

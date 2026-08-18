@@ -17,7 +17,7 @@ Preferred devices are global rather than Fullscreen-only. Choose an optional out
 
 ## Optional controller shortcut
 
-The `Back + RB` shortcut is disabled by default. When enabled, it cycles through visible output devices.
+The `Back + RB` shortcut is disabled by default. Enable it under **General > Fullscreen**. When enabled, it cycles through visible output devices.
 
 - With **Quick switch all devices** enabled, every visible output device participates.
 - With it disabled, only visible devices with a custom name participate.

@@ -10,7 +10,7 @@ Themes can also control the current default devices in real time with writable v
 
 ## Volume step
 
-**Volume step** defines how many percentage points are changed by theme volume buttons and by left/right navigation on bundled Fullscreen sliders. The supported range is 1 to 50 percent. Theme developers can expose the writable `VolumeStepPercent` property in their own settings screen.
+**Volume step** lives under **General > Fullscreen**. It defines how many percentage points are changed by theme volume buttons and by left/right navigation on bundled Fullscreen sliders. The supported range is 1 to 50 percent. Theme developers can expose the writable `VolumeStepPercent` property in their own settings screen.
 
 ## Current game volume
 
@@ -35,7 +35,7 @@ Audio Switcher does not attempt to show song, artist, website, or browser-tab me
 
 ## Application icons
 
-The **Fullscreen media** option controls whether bundled media controls try to extract and display the real application icon. If disabled, the mixer shows application names and controls without icons. Some packaged or protected applications may not expose an icon path.
+The **Fullscreen media** option under **General > Fullscreen** controls whether bundled media controls try to extract and display the real application icon. If disabled, the mixer shows application names and controls without icons. Some packaged or protected applications may not expose an icon path.
 
 See [Theme Integration](EN-Theme-Integration) for XAML examples.
 

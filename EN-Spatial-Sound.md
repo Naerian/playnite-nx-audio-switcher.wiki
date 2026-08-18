@@ -11,7 +11,7 @@ Download the tool directly from NirSoft and keep it in a permanent folder.
 
 ## Configure it
 
-1. Open Audio Switcher settings and select **Spatial sound**.
+1. Open Audio Switcher settings and select **General > Spatial Sound**.
 2. Enable the experimental integration.
 3. Use **Browse** to select `SoundVolumeView.exe` or `svcl.exe`.
 4. Use the test/status action to verify that the selected executable exists and has a recognized name.

@@ -16,7 +16,7 @@ La opción actual o asignada aparece marcada en cada submenu. Usa **Restablecer 
 
 ## Gestor central de perfiles
 
-Abre `Complementos > Configuración de extensiones > Genérico > Audio Switcher > Perfiles por juego` para revisar todos los perfiles guardados. Cada fila permite cambiar la salida, la entrada, el modo de audio espacial y el volumen del juego, o marcar el perfil completo para eliminarlo después de confirmarlo. Los cambios solo se aplican al guardar la configuración; si cancelas el diálogo, se conserva cualquier perfil retirado únicamente de la lista visible. Si un juego ya no existe en la biblioteca de Playnite, su perfil sigue apareciendo como juego desconocido para que pueda eliminarse de forma segura.
+Abre `Complementos > Configuración de extensiones > Genérico > Audio Switcher > General > Perfiles por juego` para revisar todos los perfiles guardados. Cada fila permite cambiar la salida, la entrada, el modo de audio espacial y el volumen del juego, o marcar el perfil completo para eliminarlo después de confirmarlo. Los cambios solo se aplican al guardar la configuración; si cancelas el diálogo, se conserva cualquier perfil retirado únicamente de la lista visible. Si un juego ya no existe en la biblioteca de Playnite, su perfil sigue apareciendo como juego desconocido para que pueda eliminarse de forma segura.
 
 La misma fila contiene el selector opcional **Proceso de audio**. Usa **Examinar** para seleccionar un `.exe` conocido con el juego cerrado, o inicia el juego, haz que reproduzca sonido, pulsa **Detectar** y selecciona el ejecutable propietario de su sesión activa. Mantén **Detección automática** para los juegos que ya funcionen normalmente.
 

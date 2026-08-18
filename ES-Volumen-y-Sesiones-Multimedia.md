@@ -10,7 +10,7 @@ Los temas también pueden controlar en tiempo real los dispositivos predetermina
 
 ## Paso de volumen
 
-**Paso de volumen** define cuantos puntos porcentuales cambian los botones de volumen de un tema y la navegación izquierda/derecha de los sliders Fullscreen incluidos. El rango admitido es del 1 al 50 por ciento. Los desarrolladores pueden exponer la propiedad editable `VolumeStepPercent` en la configuración de su tema.
+**Paso de volumen** está en **General > Pantalla completa**. Define cuantos puntos porcentuales cambian los botones de volumen de un tema y la navegación izquierda/derecha de los sliders Fullscreen incluidos. El rango admitido es del 1 al 50 por ciento. Los desarrolladores pueden exponer la propiedad editable `VolumeStepPercent` en la configuración de su tema.
 
 ## Volumen del juego actual
 
@@ -35,7 +35,7 @@ Audio Switcher no intenta mostrar la canción, el artista, la página web o la p
 
 ## Iconos de aplicaciones
 
-La opción de **Multimedia en Fullscreen** decide si los controles incluidos intentan extraer y mostrar el icono real de la aplicación. Al desactivarla, el mezclador muestra nombres y controles sin iconos. Algunas aplicaciones empaquetadas o protegidas pueden no exponer una ruta de icono.
+La opción de **Multimedia en Fullscreen**, en **General > Pantalla completa**, decide si los controles incluidos intentan extraer y mostrar el icono real de la aplicación. Al desactivarla, el mezclador muestra nombres y controles sin iconos. Algunas aplicaciones empaquetadas o protegidas pueden no exponer una ruta de icono.
 
 Consulta [Integración con temas](ES-Integracion-con-Temas) para ver ejemplos XAML.
 

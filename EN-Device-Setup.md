@@ -4,7 +4,7 @@ Open `Add-ons > Extension settings > Generic > Audio Switcher`.
 
 ## Output devices
 
-The **Output** tab lists Windows playback devices. For each device you can configure:
+The **Devices > Output** page lists Windows playback devices. For each device you can configure:
 
 - A friendly name used by Audio Switcher instead of the Windows name.
 - An optional bundled icon.
@@ -13,7 +13,7 @@ The **Output** tab lists Windows playback devices. For each device you can confi
 
 The original Windows name remains visible in settings so you can identify the hardware.
 
-At the top of the tab, **Preferred output device** can select the output Audio Switcher applies whenever Playnite starts. Choose **Keep the Windows default** if Audio Switcher should leave the current Windows selection untouched. This also preserves a Bluetooth, streaming, or other device selected by Windows when switching between Playnite Desktop and Fullscreen.
+At the top of the page, **Preferred output device** can select the output Audio Switcher applies whenever Playnite starts. Choose **Keep the Windows default** if Audio Switcher should leave the current Windows selection untouched. This also preserves a Bluetooth, streaming, or other device selected by Windows when switching between Playnite Desktop and Fullscreen.
 
 The **System devices** block keeps all endpoints in one themed card and separates them with the theme border color. Each row shows **Device**, **Status**, and **Battery** as emphasized labels. Battery values use the same semantic palette as Session Controller Manager: red at 0%, orange from 1% to 20%, yellow from 21% to 50%, and green from 51% to 100% or while charging. An unavailable reading uses neutral gray. Labels keep the active theme text color while only the battery value is color-coded, improving readability across themes.
 
@@ -21,7 +21,7 @@ Each row also shows the endpoint state reported by Windows: **Available**, **Dis
 
 ## Input devices
 
-The **Input** tab uses the same model for microphones, headset microphones, webcams, capture cards, and virtual recording devices. It supports friendly names, icons, visibility, and a custom input level.
+The **Devices > Input** page uses the same model for microphones, headset microphones, webcams, capture cards, and virtual recording devices. It supports friendly names, icons, visibility, and a custom input level.
 
 Its **Preferred input device** selector works the same way at Playnite startup. Per-game output and input assignments can temporarily override these global preferences. With restore enabled, closing the game returns to the devices that were active before the profile was applied.
 

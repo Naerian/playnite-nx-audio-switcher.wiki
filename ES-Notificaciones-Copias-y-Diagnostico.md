@@ -2,7 +2,7 @@
 
 ## Notificaciones
 
-La pestaña **Notificaciones** contiene un interruptor general y categorías separadas para:
+La pestaña **Notificaciones** contiene un interruptor general. Abre **Notificaciones por cambios** para las categorías separadas:
 
 - Cambios de dispositivo de salida.
 - Cambios de dispositivo de entrada.

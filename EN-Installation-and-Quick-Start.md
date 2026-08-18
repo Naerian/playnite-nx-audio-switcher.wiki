@@ -23,11 +23,11 @@ Direct add-on link:
 ## First setup
 
 1. Open `Add-ons > Extension settings > Generic > Audio Switcher`.
-2. In **Output**, optionally choose the preferred startup device, rename devices, choose icons, hide devices you do not use, and set an optional volume to apply when a device becomes active.
-3. Repeat the process in **Input** for microphones and recording devices. Choose **Keep the Windows default** when Audio Switcher should not change that direction at startup.
+2. In **Devices > Output**, optionally choose the preferred startup device, rename devices, choose icons, hide devices you do not use, and set an optional volume to apply when a device becomes active.
+3. Repeat the process in **Devices > Input** for microphones and recording devices. Choose **Keep the Windows default** when Audio Switcher should not change that direction at startup.
 4. Under **General > Desktop**, optionally place Audio Switcher in Playnite's Desktop top bar and choose its icon.
 5. Under **General > Battery**, configure Desktop battery presentation and the independent Fullscreen battery widget.
-6. In **Fullscreen**, configure the optional controller shortcut.
+6. Under **General > Fullscreen**, configure the optional controller shortcut, volume step, and media icons.
 7. Review **Notifications** and disable any categories you do not want.
 
 ## Use it

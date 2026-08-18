@@ -2,7 +2,7 @@
 
 ## A device does not appear
 
-Confirm that it is enabled and active in Windows. Then reopen the Audio Switcher menu or settings to refresh the list. Check whether the device is hidden in the **Output** or **Input** settings tab.
+Confirm that it is enabled and active in Windows. Then reopen the Audio Switcher menu or settings to refresh the list. Check whether the device is hidden in **Devices > Output** or **Devices > Input**.
 
 Audio Switcher lists active endpoints. A disconnected or Windows-disabled endpoint is not shown in normal menus.
 

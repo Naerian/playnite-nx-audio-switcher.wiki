@@ -4,7 +4,7 @@ Abre `Complementos > Configuración de extensiones > Genérico > Audio Switcher`
 
 ## Dispositivos de salida
 
-La pestaña **Salida** muestra los dispositivos de reproducción de Windows. Para cada dispositivo puedes configurar:
+La pestaña **Dispositivos > Salida** muestra los dispositivos de reproducción de Windows. Para cada dispositivo puedes configurar:
 
 - Un nombre personalizado que Audio Switcher usará en lugar del nombre de Windows.
 - Un icono opcional incluido con la extensión.
@@ -13,7 +13,7 @@ La pestaña **Salida** muestra los dispositivos de reproducción de Windows. Par
 
 El nombre original de Windows sigue visible en la configuración para que puedas identificar el hardware.
 
-En la parte superior de la pestaña, **Dispositivo de salida preferido** permite seleccionar la salida que Audio Switcher aplicará al iniciar Playnite. Elige **Mantener el predeterminado de Windows** si quieres que Audio Switcher deje intacta la selección actual de Windows. Esto también conserva un dispositivo Bluetooth, de streaming o de otro tipo seleccionado por Windows al cambiar entre Playnite Desktop y Fullscreen.
+En la parte superior de la página, **Dispositivo de salida preferido** permite seleccionar la salida que Audio Switcher aplicará al iniciar Playnite. Elige **Mantener el predeterminado de Windows** si quieres que Audio Switcher deje intacta la selección actual de Windows. Esto también conserva un dispositivo Bluetooth, de streaming o de otro tipo seleccionado por Windows al cambiar entre Playnite Desktop y Fullscreen.
 
 El bloque **Dispositivos del sistema** reúne todos los endpoints en una misma tarjeta temática y los separa mediante el color de borde del tema. Cada fila destaca las etiquetas **Dispositivo**, **Estado** y **Batería**. Los valores de batería utilizan la misma paleta semántica que Session Controller Manager: rojo al 0 %, naranja del 1 % al 20 %, amarillo del 21 % al 50 % y verde del 51 % al 100 % o mientras carga. Cuando no hay lectura se usa un gris neutro. Las etiquetas conservan el color de texto del tema y solo se colorea el valor de batería, mejorando la legibilidad entre temas.
 
@@ -21,7 +21,7 @@ Cada fila también muestra el estado que comunica Windows: **Disponible**, **Des
 
 ## Dispositivos de entrada
 
-La pestaña **Entrada** utiliza el mismo modelo para micrófonos, micrófonos de auriculares, webcams, capturadoras y dispositivos de grabación virtuales. Admite nombre personalizado, icono, visibilidad y volumen personalizado.
+La pestaña **Dispositivos > Entrada** utiliza el mismo modelo para micrófonos, micrófonos de auriculares, webcams, capturadoras y dispositivos de grabación virtuales. Admite nombre personalizado, icono, visibilidad y volumen personalizado.
 
 Su selector **Dispositivo de entrada preferido** funciona de la misma forma al iniciar Playnite. Las asignaciones de salida y entrada por juego pueden sustituir temporalmente estas preferencias globales. Si la restauración está activada, al cerrar el juego se recuperan los dispositivos que estaban activos antes de aplicar el perfil.
 
