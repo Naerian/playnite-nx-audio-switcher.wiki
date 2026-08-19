@@ -17,7 +17,7 @@ En la parte superior de la página, **Dispositivo de salida preferido** permite 
 
 El bloque **Dispositivos del sistema** reúne todos los endpoints en una misma tarjeta temática y los separa mediante el color de borde del tema. Cada fila destaca las etiquetas **Dispositivo**, **Estado** y **Batería**. Los valores de batería utilizan la misma paleta semántica que Session Controller Manager: rojo al 0 %, naranja del 1 % al 20 %, amarillo del 21 % al 50 % y verde del 51 % al 100 % o mientras carga. Cuando no hay lectura se usa un gris neutro. Las etiquetas conservan el color de texto del tema y solo se colorea el valor de batería, mejorando la legibilidad entre temas.
 
-Cada fila también muestra el estado que comunica Windows: **Disponible**, **Deshabilitado**, **Desconectado**, **No presente** o **No disponible**. Un endpoint inactivo permanece visible si tiene una personalización guardada o está asignado a un perfil de juego. Los endpoints antiguos sin uso que Windows conserva en su historial se ocultan en esta pantalla.
+Cada fila también muestra el estado que comunica Windows. **Dispositivos del sistema** sigue la lista viva de Windows que usa Fullscreen: aquí aparecen los endpoints **Disponible**, **Deshabilitado** y desconocidos. Los dispositivos **Desconectado** y **No presente** se ocultan hasta que Windows los vuelva a informar. Se recuerdan el nombre, el icono y la visibilidad para cuando regresen. La batería solo se muestra en dispositivos disponibles, así que unos auriculares desconectados no conservan un porcentaje antiguo.
 
 ## Dispositivos de entrada
 

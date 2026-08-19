@@ -17,7 +17,7 @@ At the top of the page, **Preferred output device** can select the output Audio 
 
 The **System devices** block keeps all endpoints in one themed card and separates them with the theme border color. Each row shows **Device**, **Status**, and **Battery** as emphasized labels. Battery values use the same semantic palette as Session Controller Manager: red at 0%, orange from 1% to 20%, yellow from 21% to 50%, and green from 51% to 100% or while charging. An unavailable reading uses neutral gray. Labels keep the active theme text color while only the battery value is color-coded, improving readability across themes.
 
-Each row also shows the endpoint state reported by Windows: **Available**, **Disabled**, **Disconnected**, **Not present**, or **Unavailable**. An inactive endpoint remains visible when it has a saved customization or is referenced by a game profile. Unused stale endpoints retained in the Windows device history are hidden from this settings page.
+Each row also shows the endpoint state reported by Windows. **System devices** follows the live Windows list used by Fullscreen: **Available**, **Disabled**, and unknown endpoints appear here. **Disconnected** and **Not present** devices stay hidden until Windows reports them again. Custom names, icons, and visibility are remembered for when they return. Battery is shown only for available devices, so a disconnected headset does not keep a stale percentage.
 
 ## Input devices
 
