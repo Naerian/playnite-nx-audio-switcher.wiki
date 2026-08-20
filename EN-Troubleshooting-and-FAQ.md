@@ -2,7 +2,7 @@
 
 ## A device does not appear
 
-Confirm that it is enabled and active in Windows. Then reopen the Audio Switcher menu or settings to refresh the list. Check whether the device is hidden in **Devices > Output** or **Devices > Input**.
+Confirm that it is enabled and active in Windows. From 1.15.3, Overview, Fullscreen, and the Desktop indicator also refresh when Windows reports an endpoint added, removed, enabled or disabled, or a new default. You can still reopen the Audio Switcher menu or settings, or use **Refresh audio**. Check whether the device is hidden in **Devices > Output** or **Devices > Input**.
 
 Audio Switcher lists live Windows endpoints. A disconnected or not-present device is hidden from Desktop **Devices** and from normal menus until Windows reports it again. Endpoints disabled in Windows Sound settings are also hidden by default; enable **Show devices disabled by Windows** on that Output or Input page to see them.
 

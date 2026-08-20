@@ -35,6 +35,6 @@ Theme developers can still access active hidden devices through `AllDevices` and
 
 ## Device changes made in Windows
 
-Audio Switcher refreshes its lists when its menus and controls are opened or refreshed. Devices can disappear when disconnected or disabled. The extension treats a missing default endpoint as an unavailable device instead of a fatal error.
+Audio Switcher refreshes its lists when menus and controls are opened, when you use **Refresh audio**, and when Windows reports an endpoint added, removed, enabled/disabled, or a new default device. Volume meter property changes are ignored so the UI does not flicker.
 
 If a device was renamed or recreated by its driver and no longer matches a saved customization, configure the new entry and remove the obsolete one from your settings if necessary.

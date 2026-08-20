@@ -35,7 +35,7 @@ Los desarrolladores de temas pueden seguir accediendo a los dispositivos activos
 
 ## Cambios realizados desde Windows
 
-Audio Switcher actualiza sus listas al abrir o refrescar sus menús y controles. Los dispositivos pueden desaparecer al desconectarlos o desactivarlos. La extensión trata la ausencia de un dispositivo predeterminado como un estado disponible, no como un error fatal.
+Audio Switcher actualiza sus listas al abrir menús, al usar **Actualizar audio** y cuando Windows informa de un endpoint añadido, quitado, habilitado o deshabilitado, o de un nuevo dispositivo predeterminado. Los cambios de propiedades del medidor de volumen se ignoran para que la interfaz no parpadee. La extensión trata la ausencia de un dispositivo predeterminado como un estado no disponible, no como un error fatal.
 
 Si un controlador ha recreado o renombrado un dispositivo y ya no coincide con su personalizacion guardada, configura la nueva entrada y elimina la antigua de los ajustes si es necesario.
 

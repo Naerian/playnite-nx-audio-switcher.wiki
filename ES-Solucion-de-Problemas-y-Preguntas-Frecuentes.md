@@ -2,7 +2,7 @@
 
 ## No aparece un dispositivo
 
-Comprueba que está activo y habilitado en Windows. Vuelve a abrir el menú o la configuración de Audio Switcher para refrescar el listado. Revisa también si está oculto en **Dispositivos > Salida** o **Dispositivos > Entrada**.
+Comprueba que está activo y habilitado en Windows. Desde 1.15.3, Resumen, Fullscreen y el indicador de Escritorio también se actualizan cuando Windows informa de un endpoint añadido, quitado, habilitado o deshabilitado, o de un nuevo predeterminado. Sigue pudiendo reabrir el menú o la configuración de Audio Switcher, o usar **Actualizar audio**. Revisa también si está oculto en **Dispositivos > Salida** o **Dispositivos > Entrada**.
 
 Audio Switcher muestra los endpoints vivos de Windows. Un dispositivo desconectado o no presente se oculta en **Dispositivos** de Desktop y en los menús normales hasta que Windows lo vuelva a informar. Los endpoints deshabilitados en la configuración de sonido de Windows también se ocultan de forma predeterminada; activa **Mostrar dispositivos deshabilitados por el sistema** en esa página de Salida o Entrada para verlos.
 
