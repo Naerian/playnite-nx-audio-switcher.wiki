@@ -4,9 +4,9 @@
 
 Comprueba que está activo y habilitado en Windows. Vuelve a abrir el menú o la configuración de Audio Switcher para refrescar el listado. Revisa también si está oculto en **Dispositivos > Salida** o **Dispositivos > Entrada**.
 
-Audio Switcher muestra los endpoints vivos de Windows. Un dispositivo desconectado o no presente se oculta en **Dispositivos** de Desktop y en los menús normales hasta que Windows lo vuelva a informar. Los endpoints deshabilitados sí pueden aparecer en la configuración de Desktop con ese estado.
+Audio Switcher muestra los endpoints vivos de Windows. Un dispositivo desconectado o no presente se oculta en **Dispositivos** de Desktop y en los menús normales hasta que Windows lo vuelva a informar. Los endpoints deshabilitados en la configuración de sonido de Windows también se ocultan de forma predeterminada; activa **Mostrar dispositivos deshabilitados por el sistema** en esa página de Salida o Entrada para verlos.
 
-Si **Dispositivos del sistema** está vacío en Desktop mientras la bandeja de Windows o Fullscreen sí muestran altavoces, actualiza a 1.15.1 o posterior, evita ejecutar Playnite como administrador y busca en Playnite.log la línea `Audio Switcher output enumeration`.
+Si **Dispositivos del sistema** está vacío en Desktop mientras la bandeja de Windows o Fullscreen sí muestran altavoces, actualiza a 1.15.2 o posterior. Esa versión también restaura las listas cuando Playnite Sounds (NAudio) está cargado. Evita ejecutar Playnite como administrador y busca en Playnite.log la línea `Audio Switcher output enumeration`.
 
 ## Mis auriculares inalámbricos no muestran la batería
 

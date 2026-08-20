@@ -4,9 +4,9 @@
 
 Confirm that it is enabled and active in Windows. Then reopen the Audio Switcher menu or settings to refresh the list. Check whether the device is hidden in **Devices > Output** or **Devices > Input**.
 
-Audio Switcher lists live Windows endpoints. A disconnected or not-present device is hidden from Desktop **Devices** and from normal menus until Windows reports it again. Disabled endpoints can still appear in Desktop settings with that status.
+Audio Switcher lists live Windows endpoints. A disconnected or not-present device is hidden from Desktop **Devices** and from normal menus until Windows reports it again. Endpoints disabled in Windows Sound settings are also hidden by default; enable **Show devices disabled by Windows** on that Output or Input page to see them.
 
-If Desktop **System devices** is empty while the Windows tray or Fullscreen still shows speakers, update to 1.15.1 or later, avoid running Playnite as Administrator, and check Playnite.log for `Audio Switcher output enumeration`.
+If Desktop **System devices** is empty while the Windows tray or Fullscreen still shows speakers, update to 1.15.2 or later. That build also restores device lists when Playnite Sounds (NAudio) is loaded. Avoid running Playnite as Administrator, and check Playnite.log for `Audio Switcher output enumeration`.
 
 ## My wireless headset does not show a battery level
 

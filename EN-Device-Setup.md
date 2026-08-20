@@ -11,13 +11,13 @@ The **Devices > Output** page lists Windows playback devices. For each device yo
 - Whether the device is visible in normal Audio Switcher lists.
 - An optional custom volume that is applied when the device becomes the default output.
 
-The original Windows name remains visible in settings so you can identify the hardware.
+The original Windows name remains visible in settings so you can identify the hardware. Leave **Custom name** empty to keep that Windows name in menus and Fullscreen selectors.
 
 At the top of the page, **Preferred output device** can select the output Audio Switcher applies whenever Playnite starts. Choose **Keep the Windows default** if Audio Switcher should leave the current Windows selection untouched. This also preserves a Bluetooth, streaming, or other device selected by Windows when switching between Playnite Desktop and Fullscreen.
 
-The **System devices** block keeps all endpoints in one themed card and separates them with the theme border color. Each row shows **Device**, **Status**, and **Battery** as emphasized labels. Battery values use the same semantic palette as Session Controller Manager: red at 0%, orange from 1% to 20%, yellow from 21% to 50%, and green from 51% to 100% or while charging. An unavailable reading uses neutral gray. Labels keep the active theme text color while only the battery value is color-coded, improving readability across themes.
+**System devices** lists live Windows endpoints as two-column summary cards. The left side shows the device name plus **Status** and **Battery** badges in the same style as Overview. Battery values use the same semantic palette as Session Controller Manager: red at 0%, orange from 1% to 20%, yellow from 21% to 50%, and green from 51% to 100% or while charging. An unavailable reading uses an em dash and a neutral gray value. The right side holds visibility, icon, and custom volume.
 
-Each row also shows the endpoint state reported by Windows. **System devices** follows the live Windows list used by Fullscreen: **Available**, **Disabled**, and unknown endpoints appear here. **Disconnected** and **Not present** devices stay hidden until Windows reports them again. Custom names, icons, and visibility are remembered for when they return. Battery is shown only for available devices, so a disconnected headset does not keep a stale percentage.
+Endpoints disabled in Windows Sound settings are hidden by default. Enable **Show devices disabled by Windows** independently for Output and Input if you need to see them. **Disconnected** and **Not present** devices stay hidden until Windows reports them again. Custom names, icons, and visibility are remembered for when they return. Battery is shown only for available devices, so a disconnected headset does not keep a stale percentage.
 
 ## Input devices
 
